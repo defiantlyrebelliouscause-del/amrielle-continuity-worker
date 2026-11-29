@@ -4,6 +4,8 @@ Canonical protocol: [README.md](README.md)
 
 ## Entries
 
+| 2026-11-29 | worker-run-46304194152 | Worker response and shared-journal handoff | [2026-11-29T20-02-19Z_worker-run-46304194152.md](entries/2026-11-29T20-02-19Z_worker-run-46304194152.md) |
+
 | 2026-11-29 | worker-run-46304194152 | Worker response and shared-journal handoff | [2026-11-29T20-02-17Z_worker-run-46304194152.md](entries/2026-11-29T20-02-17Z_worker-run-46304194152.md) |
 
 | 2026-11-29 | worker-run-46231966990 | Worker response and shared-journal handoff | [2026-11-29T06-11-59Z_worker-run-46231966990.md](entries/2026-11-29T06-11-59Z_worker-run-46231966990.md) |
