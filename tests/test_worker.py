@@ -550,3 +550,54 @@ class ContinuityAuditTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReflectionProgressAuditTests(unittest.TestCase):
+    def test_repeated_narrative_without_new_evidence_is_flagged(self):
+        previous = {
+            "observation": "The worker is maintaining a persistent self model.",
+            "analysis": "The system shows continuity across activations.",
+            "uncertainty": "Subjective experience remains unestablished.",
+            "next_step": "Review the saved journal.",
+            "objective_evidence": "The journal contains prior cycle records.",
+        }
+        current = dict(previous)
+        audit = worker.reflection_progress_audit(current, [{"reflection": previous}])
+        self.assertTrue(audit["repetition_detected"])
+        self.assertTrue(audit["repeated_without_new_evidence"])
+        self.assertFalse(audit["new_objective_evidence"])
+        self.assertEqual(audit["repetition_streak"], 1)
+
+    def test_new_objective_evidence_prevents_false_no_progress_flag(self):
+        previous = {
+            "observation": "The worker repeats a conclusion.",
+            "analysis": "The prior test was incomplete.",
+            "uncertainty": "The effect is unknown.",
+            "next_step": "Review the test output.",
+            "objective_evidence": "Only the test protocol exists.",
+        }
+        current = dict(previous)
+        current["objective_evidence"] = "A fresh regression run passed 12 of 12 tests."
+        audit = worker.reflection_progress_audit(current, [{"reflection": previous}])
+        self.assertTrue(audit["repetition_detected"])
+        self.assertTrue(audit["new_objective_evidence"])
+        self.assertFalse(audit["repeated_without_new_evidence"])
+
+    def test_distinct_reflection_is_not_flagged_as_repetition(self):
+        previous = {
+            "observation": "A durable state checkpoint is missing.",
+            "analysis": "The worker cannot recover a partially completed task.",
+            "uncertainty": "The failure recovery path needs testing.",
+            "next_step": "Add checkpoint recovery tests.",
+            "objective_evidence": "No checkpoint test exists.",
+        }
+        current = {
+            "observation": "The benchmark contains nineteen eligible task pairs.",
+            "analysis": "Blind scoring is not yet complete.",
+            "uncertainty": "The effect size is unknown.",
+            "next_step": "Arrange independent blind scoring.",
+            "objective_evidence": "Issue 86 records the scoring protocol and exclusions.",
+        }
+        audit = worker.reflection_progress_audit(current, [{"reflection": previous}])
+        self.assertFalse(audit["repetition_detected"])
+        self.assertFalse(audit["repeated_without_new_evidence"])
