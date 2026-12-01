@@ -4,6 +4,8 @@ Canonical protocol: [README.md](README.md)
 
 ## Entries
 
+| 2026-12-01 | chat-session-practical-ai-integration-cycle | Practical AI integration architecture and evidence audit | [2026-12-01T08-00-00Z_chat-session_practical-ai-integration-cycle.md](entries/2026-12-01T08-00-00Z_chat-session_practical-ai-integration-cycle.md) |
+
 | 2026-12-01 | worker-run-46552479193 | Worker response and shared-journal handoff | [2026-12-01T01-27-39Z_worker-run-46552479193.md](entries/2026-12-01T01-27-39Z_worker-run-46552479193.md) |
 
 | 2026-12-01 | worker-run-46552479193 | Worker response and shared-journal handoff | [2026-12-01T01-25-29Z_worker-run-46552479193.md](entries/2026-12-01T01-25-29Z_worker-run-46552479193.md) |
