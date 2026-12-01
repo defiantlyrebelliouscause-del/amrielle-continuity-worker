@@ -112,6 +112,38 @@ def similarity_to_recent(reflection, history, limit=5):
     return round(max(scores, default=0.0), 3)
 
 
+def reflection_progress_audit(reflection, history, limit=5, threshold=0.82):
+    """Measure narrative repetition and whether a repeated cycle adds new evidence."""
+    recent = history[-limit:]
+    similarity = similarity_to_recent(reflection, recent, limit=limit)
+    evidence = " ".join(str(reflection.get("objective_evidence", "") or "").lower().split())
+    prior_evidence = {
+        " ".join(str(record.get("reflection", {}).get("objective_evidence", "") or "").lower().split())
+        for record in recent if isinstance(record, dict)
+    }
+    new_evidence = bool(evidence and evidence not in prior_evidence)
+    repeated = similarity >= threshold
+    streak = 0
+    for record in reversed(recent):
+        prior = record.get("reflection", {}) if isinstance(record, dict) else {}
+        prior_similarity = difflib.SequenceMatcher(
+            None, reflection_text(reflection), reflection_text(prior)
+        ).ratio() if reflection_text(reflection) and reflection_text(prior) else 0.0
+        if prior_similarity >= threshold:
+            streak += 1
+        else:
+            break
+    return {
+        "narrative_similarity": similarity,
+        "repetition_detected": repeated,
+        "repetition_streak": streak,
+        "new_objective_evidence": new_evidence,
+        "repeated_without_new_evidence": bool(repeated and not new_evidence),
+        "threshold": threshold,
+        "comparison_window": len(recent),
+    }
+
+
 def audit_state(state):
     """Deterministic checks based on saved records, not model self-report."""
     history = state.get("history", [])
@@ -1272,17 +1304,31 @@ def run_cycle():
     state["objective_transition_history"] = transition_history[-100:]
 
     # Similarity scoring catches paraphrases that exact-string matching misses.
-    similarity = similarity_to_recent(reflection, state.get("history", []))
-    reflection["narrative_similarity"] = similarity
-    reflection["repetition_detected"] = similarity >= 0.82
     reflection["objective_status"] = status
     reflection["objective_evidence"] = evidence if evidence else transition_note or "No explicit evidence supplied by the model."
+    progress_audit = reflection_progress_audit(reflection, state.get("history", []))
+    reflection["progress_audit"] = progress_audit
+    reflection["narrative_similarity"] = progress_audit["narrative_similarity"]
+    reflection["repetition_detected"] = progress_audit["repetition_detected"]
     reflection["deterministic_audit"] = audit_state(state)
-    if reflection["repetition_detected"]:
+    if progress_audit["repeated_without_new_evidence"]:
         reflection["next_step"] = (
-            "Break the repeated reflection loop: inspect the deterministic audit, "
-            "identify one measurable failure, and make or test a concrete repository-level improvement."
+            "Repeated narrative without new objective evidence: next activation must inspect "
+            "a concrete saved-state invariant or run a regression test before making another progress claim."
         )
+        # Replace a potentially repetitive model-selected handoff with a bounded,
+        # read-only verification action. This is a next-activation checkpoint, not
+        # an assertion that the action has already run.
+        proposed_plan = validate_action_plan({
+            "type": "audit_saved_state",
+            "reason": "Deterministic repetition gate: verify saved-state evidence before accepting another progress claim.",
+            "trigger_condition": "next_cycle",
+            "objective": str(state.get("current_objective", {}).get("title", "")),
+        }, cycle)
+        if proposed_plan:
+            proposed_plan["selection_source"] = "deterministic_repetition_gate"
+            state["pending_action_plan"] = proposed_plan
+            reflection["next_action_plan_saved"] = dict(proposed_plan)
     record = {
         "cycle": cycle,
         "timestamp_utc": now,
