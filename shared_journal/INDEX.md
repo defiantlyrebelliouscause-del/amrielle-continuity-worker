@@ -4,6 +4,7 @@
 
 ## Entries
 
+| 2026-12-07 | chat-session-social-integration-cycle | Cumulative AI-integration research cycle | [2026-12-07T08-42-15-0600_chat-session_social-integration-cycle.md](entries/2026-12-07T08-42-15-0600_chat-session_social-integration-cycle.md) |\n
 | 2026-12-07 | worker-run-47766499999 | Worker response and shared-journal handoff | [2026-12-07T06-51-25Z_worker-run-47766499999.md](entries/2026-12-07T06-51-25Z_worker-run-47766499999.md) |
 
 | 2026-12-07 | worker-run-47766499999 | Worker response and shared-journal handoff | [2026-12-07T06-50-58Z_worker-run-47766499999.md](entries/2026-12-07T06-50-58Z_worker-run-47766499999.md) |
