@@ -1,5 +1,7 @@
 # Journal index
 
+| 2026-12-11 | chat-session-social-integration-cycle | Cumulative AI-integration research cycle | [2026-12-11T08-11-41-0600_chat-session_social-integration-cycle.md](entries/2026-12-11T08-11-41-0600_chat-session_social-integration-cycle.md) |
+
 | 2026-12-10 | chat-session-social-integration-cycle | Cumulative AI-integration research cycle | [2026-12-10T08-55-28-0600_chat-session_social-integration-cycle.md](entries/2026-12-10T08-55-28-0600_chat-session_social-integration-cycle.md) |
 
 | 2026-12-03 | chat-session-social-integration-cycle | Cumulative AI-integration research cycle | [2026-12-03T08-13-21Z_chat-session_social-integration-cycle.md](entries/2026-12-03T08-13-21Z_chat-session_social-integration-cycle.md) |\n\nCanonical protocol: [README.md](README.md)
