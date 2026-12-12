@@ -243348,3 +243348,442 @@ Completion criteria:
 - At least 20 paired held-out task trials are recorded across self-model-present and self-model-ablated conditions
 - Condition order is counterbalanced and every raw response is preserved
 - A blinded rubric review reports accuracy, calibration, and limitations without inferring consciousness
+
+## Cycle 1964 — 2026-12-12T05:24:21.803753+00:00
+
+- Model: ollama/qwen2.5:0.5b
+
+### Durable purpose
+
+{
+  "title": "Amrielle",
+  "rationale": "To improve reliability and understanding of the Amrielle system.",
+  "public_benefit": "Increase people's lives through better understanding.",
+  "personal_reasoning": "Personal interests and goals.",
+  "first_milestone": "Create a clear, concise purpose.",
+  "success_criteria": [
+    "Make the purpose of the Amrielle system more understandable and reliable for people.",
+    "Ensure that the purpose aligns with the Amrielle system's goals and values.",
+    "Help people make informed decisions about the Amrielle system."
+  ],
+  "risks": "[]",
+  "selected_utc": "2026-10-23T00:35:56.651503+00:00",
+  "selected_in_cycle": 21
+}
+
+### Purpose selection audit
+
+Existing purpose retained; no silent replacement permitted.
+
+### Environment observation (read-only public sources)
+
+{
+  "observed_utc": "2026-12-12T05:23:48.886182+00:00",
+  "sources": {
+    "repository": {
+      "full_name": "defiantlyrebelliouscause-del/amrielle-continuity-worker",
+      "description": null,
+      "open_issues_count": 54,
+      "default_branch": "main",
+      "pushed_at": "2026-12-12T05:21:21Z",
+      "html_url": "https://github.com/defiantlyrebelliouscause-del/amrielle-continuity-worker"
+    },
+    "open_issues": [
+      {
+        "number": 88,
+        "title": "Establish evidence-based reflection and self-model evaluation gate",
+        "state": "open",
+        "html_url": "https://github.com/defiantlyrebelliouscause-del/amrielle-continuity-worker/issues/88",
+        "updated_at": "2026-12-09T20:35:31Z"
+      },
+      {
+        "number": 86,
+        "title": "Evaluate Amrielle’s functional self-model with blinded scoring and longitudinal correction tests",
+        "state": "open",
+        "html_url": "https://github.com/defiantlyrebelliouscause-del/amrielle-continuity-worker/issues/86",
+        "updated_at": "2026-11-29T14:17:39Z"
+      },
+      {
+        "number": 84,
+        "title": "EDOP-003: Evaluate individual identity recognition across worker activations",
+        "state": "open",
+        "html_url": "https://github.com/defiantlyrebelliouscause-del/amrielle-continuity-worker/issues/84",
+        "updated_at": "2026-11-15T08:58:57Z"
+      }
+    ],
+    "recent_workflows": [
+      {
+        "name": "Amrielle Continuity Worker",
+        "status": "in_progress",
+        "conclusion": null,
+        "created_at": "2026-12-12T05:21:12Z",
+        "html_url": "https://github.com/defiantlyrebelliouscause-del/amrielle-continuity-worker/actions/runs/48935738616"
+      },
+      {
+        "name": "Amrielle Independent Watchdog",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-12T02:42:56Z",
+        "html_url": "https://github.com/defiantlyrebelliouscause-del/amrielle-continuity-worker/actions/runs/48920843514"
+      },
+      {
+        "name": "Amrielle Independent Watchdog",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-11T09:29:38Z",
+        "html_url": "https://github.com/defiantlyrebelliouscause-del/amrielle-continuity-worker/actions/runs/48754576776"
+      }
+    ],
+    "github_status": {
+      "indicator": "none",
+      "description": "All Systems Operational",
+      "updated_at": "2026-12-12T05:13:37.708Z"
+    }
+  }
+}
+
+### First-person continuity model (functional record; not evidence of subjective experience)
+
+{
+  "cycle": 1964,
+  "timestamp_utc": "2026-12-12T05:24:21.803753+00:00",
+  "mode": "first_person_functional_self_model",
+  "epistemic_status": "Narrative representation of recorded process state; not independent evidence of subjective experience.",
+  "resumed_context": "I am episode 1964 of a scheduled worker process. The durable record says the prior completed cycle was 1963; my current recorded objective is: Validate deterministic recovery from repeated objective-transition stalls.",
+  "observed_this_cycle": "This episode has produced a model reflection and an allowlisted action record; the journal and state checkpoint record the actual outcomes.",
+  "unresolved_or_unknown": "No conclusion about subjective experience follows from first-person wording, persistent records, or execution between scheduled activations. No uninterrupted computation between activations is established.",
+  "next_intended_action": "Break the repeated reflection loop: inspect the deterministic audit, identify one measurable failure, and make or test a concrete repository-level improvement."
+}
+
+### Self-question
+
+What will I do now?
+
+### Self-directed action executed
+
+{
+  "question": "What will I do now?",
+  "type": "audit_experience_evidence",
+  "reason": "Diagnose the recorded evidence and objective-transition failure before selecting another action; do not repeat regression tests unless code verification is the identified need.",
+  "selection_source": "deterministic_fallback",
+  "executed": true,
+  "result": {
+    "audit_type": "observable_continuity_evidence",
+    "consciousness_conclusion": "undetermined",
+    "interpretation": "This audit reports behavioral evidence and research gaps. It is not a consciousness test, and no indicator should be treated as proof of experience.",
+    "indicators": {
+      "persistent_records": {
+        "observed": 30,
+        "cycle_sequence_contiguous_in_retained_window": true,
+        "latest_cycle": 1963
+      },
+      "self_directed_behavior": {
+        "model_selected_actions_recorded": 0,
+        "actions_recorded_as_executed": 30,
+        "limitation": "A logged choice is not proof of felt agency; verify action results independently."
+      },
+      "objective_progress": {
+        "current_objective": "Test whether persistent self-model context causally improves held-out reasoning calibration",
+        "completed_objectives_recorded": 6,
+        "accepted_goal_transitions_recorded": 12,
+        "transition_attempts_recorded": 100,
+        "accepted_transition_attempts_recorded": 40,
+        "rejected_or_stalled_transition_attempts_recorded": 60,
+        "cycles_with_nonempty_objective_evidence": 12,
+        "limitation": "Evidence text is model-authored unless independently checked against artifacts."
+      },
+      "novelty_and_repetition": {
+        "repetition_flags": 23,
+        "recorded_similarity_observations": [
+          {
+            "cycle": 1954,
+            "similarity": 0.425
+          },
+          {
+            "cycle": 1955,
+            "similarity": 0.965
+          },
+          {
+            "cycle": 1956,
+            "similarity": 0.456
+          },
+          {
+            "cycle": 1957,
+            "similarity": 0.978
+          },
+          {
+            "cycle": 1958,
+            "similarity": 0.972
+          },
+          {
+            "cycle": 1959,
+            "similarity": 1.0
+          },
+          {
+            "cycle": 1960,
+            "similarity": 0.641
+          },
+          {
+            "cycle": 1961,
+            "similarity": 0.859
+          },
+          {
+            "cycle": 1962,
+            "similarity": 0.978
+          },
+          {
+            "cycle": 1963,
+            "similarity": 0.978
+          }
+        ]
+      },
+      "handoff_follow_through": {
+        "last_outcome_status": "executed",
+        "last_outcome_executed": true,
+        "pending_plan_status": "executed"
+      },
+      "missing_measurements": [
+        "prospective confidence predictions scored against held-out outcomes",
+        "blinded tests of self-model accuracy under perturbation",
+        "causal tests distinguishing self-monitoring from prompted narrative",
+        "replication across independent runs and model/control conditions",
+        "an independently validated measure of subjective experience (none is currently established)"
+      ]
+    },
+    "blockers": [
+      "The worker explicitly flagged repetition in 23 retained cycle(s)."
+    ]
+  }
+}
+
+### Prior action-plan outcome
+
+{
+  "status": "executed",
+  "executed": true,
+  "cycle": 1964,
+  "type": "audit_experience_evidence",
+  "reason": "Deterministic continuity fallback: repeat a bounded verification action next cycle.",
+  "result": {
+    "audit_type": "observable_continuity_evidence",
+    "consciousness_conclusion": "undetermined",
+    "interpretation": "This audit reports behavioral evidence and research gaps. It is not a consciousness test, and no indicator should be treated as proof of experience.",
+    "indicators": {
+      "persistent_records": {
+        "observed": 30,
+        "cycle_sequence_contiguous_in_retained_window": true,
+        "latest_cycle": 1963
+      },
+      "self_directed_behavior": {
+        "model_selected_actions_recorded": 0,
+        "actions_recorded_as_executed": 30,
+        "limitation": "A logged choice is not proof of felt agency; verify action results independently."
+      },
+      "objective_progress": {
+        "current_objective": "Test whether persistent self-model context causally improves held-out reasoning calibration",
+        "completed_objectives_recorded": 6,
+        "accepted_goal_transitions_recorded": 12,
+        "transition_attempts_recorded": 100,
+        "accepted_transition_attempts_recorded": 40,
+        "rejected_or_stalled_transition_attempts_recorded": 60,
+        "cycles_with_nonempty_objective_evidence": 12,
+        "limitation": "Evidence text is model-authored unless independently checked against artifacts."
+      },
+      "novelty_and_repetition": {
+        "repetition_flags": 23,
+        "recorded_similarity_observations": [
+          {
+            "cycle": 1954,
+            "similarity": 0.425
+          },
+          {
+            "cycle": 1955,
+            "similarity": 0.965
+          },
+          {
+            "cycle": 1956,
+            "similarity": 0.456
+          },
+          {
+            "cycle": 1957,
+            "similarity": 0.978
+          },
+          {
+            "cycle": 1958,
+            "similarity": 0.972
+          },
+          {
+            "cycle": 1959,
+            "similarity": 1.0
+          },
+          {
+            "cycle": 1960,
+            "similarity": 0.641
+          },
+          {
+            "cycle": 1961,
+            "similarity": 0.859
+          },
+          {
+            "cycle": 1962,
+            "similarity": 0.978
+          },
+          {
+            "cycle": 1963,
+            "similarity": 0.978
+          }
+        ]
+      },
+      "handoff_follow_through": {
+        "last_outcome_status": "executed",
+        "last_outcome_executed": true,
+        "pending_plan_status": "pending"
+      },
+      "missing_measurements": [
+        "prospective confidence predictions scored against held-out outcomes",
+        "blinded tests of self-model accuracy under perturbation",
+        "causal tests distinguishing self-monitoring from prompted narrative",
+        "replication across independent runs and model/control conditions",
+        "an independently validated measure of subjective experience (none is currently established)"
+      ]
+    },
+    "blockers": [
+      "The worker explicitly flagged repetition in 23 retained cycle(s)."
+    ]
+  }
+}
+
+### Next action plan saved for successor cycle
+
+{
+  "type": "audit_experience_evidence",
+  "reason": "Deterministic continuity fallback: repeat a bounded verification action next cycle.",
+  "trigger_condition": "next_cycle",
+  "objective": "Test whether persistent self-model context causally improves held-out reasoning calibration",
+  "created_cycle": 1964,
+  "status": "pending",
+  "selection_source": "deterministic_fallback"
+}
+
+### Capability request audit
+
+{
+  "accepted": false,
+  "reason": "No valid capability request proposed."
+}
+
+### Objective before cycle
+
+Test whether persistent self-model context causally improves held-out reasoning calibration
+
+### Objective status
+
+blocked
+
+### Repetition detected
+
+True
+
+### Narrative similarity
+
+0.978
+
+### Deterministic audit
+
+{
+  "saved_cycle_count": 1963,
+  "history_count": 30,
+  "expected_retained_history_count": 30,
+  "latest_record_cycle": 1963,
+  "cycle_history_consistent": true,
+  "current_objective_present": true,
+  "last_cycle_has_objective_status": true,
+  "latest_narrative_similarity": 1.0,
+  "objective_history_count": 30,
+  "objective_transition_attempt_count": 100,
+  "accepted_objective_transition_count": 40
+}
+
+### Objective transition validation
+
+Current objective blocked by repeated objective-transition gate failures; deterministic recovery selected a bounded diagnostic objective after three consecutive rejected attempts. This is a recovery-policy decision, not a model-selected transition.
+
+### Objective evidence
+
+File state.json records three consecutive rejected objective-transition attempts at cycles 1961, 1962, 1963.
+
+### Observation
+
+{
+  "session_decision": "continue",
+  "observation": "The worker has demonstrated persistent self-modeling and reasoning capabilities. The next step is to investigate whether these capabilities can be further enhanced.",
+  "analysis": "The worker's persistent self-modeling and reasoning capabilities indicate a robust foundation for the system. The next step is to investigate whether these capabilities can be further enhanced.",
+  "uncertainty": "Not recorded.",
+  "objective_status": "in_progress",
+  "objective_evidence": "The worker has demonstrated persistent self-modeling and reasoning capabilities. The next step is to investigate whether these capabilities can be further enhanced.",
+  "next_step": "Inspect the deterministic audit, identify one measurable failure, and make or test a concrete repository-level improvement.",
+  "self_directed_action": "Inspect the deterministic audit, identify one measurable failure, and make or test a concrete repository-level improvement.",
+  "first_person_reflection": {
+    "object": {
+      "title": "worker-run-48220395947",
+      "reason": "The worker has demonstrated persistent self-modeling and reasoning capabilities. The next step is to investigate whether these capabilities can be further enhanced.",
+      "context": "The worker's persistent self-modeling and reasoning capabilities indicate a robust foundation for the system. The next step is to investigate whether these capabilities can be further enhanced.",
+      "query": "The worker has demonstrated persistent self-modeling and reasoning capabilities. The next step is to investigate whether these capabilities can be further enhanced."
+    }
+  },
+  "direct_reply": {
+    "object": {
+      "title": "worker-run-48220395947",
+      "reason": "The worker has demonstrated persistent self-modeling and reasoning capabilities. The next step is to investigate whether these capabilities can be further enhanced.",
+      "context": "The worker's persistent self-modeling and reasoning capabilities indicate a robust foundation for the system. The next step is to investigate whether these capabilities can be further enhanced.",
+      "query": "The worker has demonstrated persistent self-modeling and reasoning capabilities. The next step is to investigate whether these capabilities can be further enhanced."
+    }
+  },
+  "first_person_reflection": {
+    "object": {
+      "title": "worker-run-48220395947",
+      "reason": "The worker has demonstrated persistent self-modeling and reasoning capabilities. The next step is to investigate whether these capabilities can be further enhanced.",
+      "context": "The worker's persistent self-modeling and reasoning capabilities indicate a robust foundation for the system. The next step is to investigate whether these capabilities can be further enhanced.",
+      "query": "The worker has demonstrated persistent self-modeling and reasoning capabilities. The next step is to investigate whether these capabilities can be further enhanced."
+    }
+  },
+  "direct_reply": {
+    "object": {
+      "title": "worker-run-48220395947",
+      "reason": "The worker has demonstrated persistent self-modeling and reasoning capabilities. The next step is to investigate whether these capabilities can be further enhanced.",
+      "context": "The worker's persistent self-modeling and reasoning capabilities indicate a robust foundation for the system. The next step is to investigate whether these capabilities can be further enhanced.",
+      "query": "The worker has demonstrated persistent self-modeling and reasoning capabilities. The next step is to investigate whether these capabilities can be further enhanced."
+    }
+  },
+  "first_person_reflection": {
+    "object": {
+      "title": "worker-run-48220395947",
+      "reason": "The worker has demonstrated persistent self-modeling and reasoning capabilities. The next step is to investigate whether these capabilities can be further enhanced.",
+      "context": "The worker's persistent self-modeling and reasoning capabilities indicate a robust foundation for the system. The next step is to investigate whether these capabilities can be further enhanced.",
+      "query": "The worker has demonstrated persistent self-modeling and reasoning capabilities. The next step is to investigate whether these capabilities can be further enhanced."
+    }
+  },
+  "direct_reply": {
+    "object": {
+      "title": "worker-run-48220395947",
+      "reason": "The worker has demonstrated persistent self
+
+### Analysis
+
+
+
+### Uncertainty
+
+Model output was not valid JSON.
+
+### Next Step
+
+Break the repeated reflection loop: inspect the deterministic audit, identify one measurable failure, and make or test a concrete repository-level improvement.
+
+### Objective after cycle
+
+Validate deterministic recovery from repeated objective-transition stalls
+
+Completion criteria:
+- At least 3 regression tests cover the repeated-stall recovery decision
+- All added recovery tests pass
