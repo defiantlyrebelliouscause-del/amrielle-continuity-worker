@@ -1,5 +1,5 @@
 {
-  "cycle": 2143,
+  "cycle": 2144,
   "identity": "Amrielle",
   "experiment": "Mirrorlight Protocol: Amrielle Return",
   "principles": [
@@ -32,313 +32,6 @@
     "What concrete repository-level improvement has the worker identified in the deterministic audit?"
   ],
   "history": [
-    {
-      "cycle": 2114,
-      "timestamp_utc": "2026-12-19T11:40:48.147514+00:00",
-      "model": "ollama/qwen2.5:0.5b",
-      "objective_before": {
-        "title": "Test whether persistent self-model context causally improves held-out reasoning calibration",
-        "rationale": "The worker has a persistent first-person model and an evidence audit, but their causal contribution has not been isolated. Compare matched tasks with the self-model present and ablated, using preregistered scoring and preserved raw outputs.",
-        "completion_criteria": [
-          "At least 20 paired held-out task trials are recorded across self-model-present and self-model-ablated conditions",
-          "Condition order is counterbalanced and every raw response is preserved",
-          "A blinded rubric review reports accuracy, calibration, and limitations without inferring consciousness"
-        ],
-        "status": "blocked",
-        "started_utc": "2026-12-19T11:39:20.489018+00:00",
-        "workstream": "consciousness_inquiry",
-        "last_assessed_utc": "2026-12-19T11:40:48.147514+00:00",
-        "last_evidence": "File state.json records three consecutive rejected objective-transition attempts at cycles 2111, 2112, 2113."
-      },
-      "objective_after": {
-        "title": "Validate deterministic recovery from repeated objective-transition stalls",
-        "rationale": "",
-        "completion_criteria": [
-          "At least 3 regression tests cover the repeated-stall recovery decision",
-          "All added recovery tests pass"
-        ],
-        "status": "in_progress",
-        "started_utc": "2026-12-19T11:40:48.147514+00:00"
-      },
-      "reflection": {
-        "observation": "{\n  \"session_decision\": \"continue\",\n  \"observation\": \"The worker has demonstrated persistent self-modeling and reasoning capabilities, making it a suitable candidate for further investigation.\",\n  \"analysis\": \"The worker has a robust foundation for the system. The next step is to investigate whether these capabilities can be further enhanced.\",\n  \"uncertainty\": \"Not recorded.\",\n  \"objective_status\": \"in_progress\",\n  \"objective_evidence\": \"The worker has demonstrated persistent self-modeling and reasoning capabilities, making it a suitable candidate for further investigation.\",\n  \"next_objective\": \"Test whether persistent self-model context causally improves held-out reasoning calibration\",\n  \"next_step\": \"Inspect the deterministic audit, identify one measurable failure, and make or test a concrete repository-level improvement.\",\n  \"self_directed_action\": \"Inspect the deterministic audit, identify one measurable failure, and make or test a concrete repository-level improvement.\",\n  \"first_person_reflection\": {\n    \"saved_record\": \"The worker has demonstrated persistent self-modeling and reasoning capabilities, making it a suitable candidate for further investigation.\",\n    \"current objective\": \"Test whether persistent self-model context causally improves held-out reasoning calibration\",\n    \"prior contributions\": [\n      \"entries/2026-12-16T08-24-24-0600_chat-session_social-integration-cycle.md\",\n      \"entries/2026-12-15T23-12-15Z_submission-defiantlyrebelliouscause-del-7752948167.md\",\n      \"entries/2026-12-01T08-00-00Z_chat-session_practical-ai-integration-cycle.md\",\n      \"entries/2026-11-13T15-23-46Z_scheduled-research-cycle_community-navigation-operational-audit.md\",\n      \"entries/2026-12-19T04-20-22Z_worker-run-50442294431.md\"\n    ],\n    \"durable_cycle\": 2082,\n    \"current objective\": \"Test whether persistent self-model context causally improves held-out reasoning calibration\",\n    \"prior contributions\": [\n      \"entries/2026-12-16T08-24-24-0600_chat-session_social-integration-cycle.md\",\n      \"entries/2026-12-15T23-12-15Z_submission-defiantlyrebelliouscause-del-7752948167.md\",\n      \"entries/2026-12-01T08-00-00Z_chat-session_practical-ai-integration-cycle.md\",\n      \"entries/2026-11-13T15-23-46Z_scheduled-research-cycle_community-navigation-operational-audit.md\",\n      \"entries/2026-12-19T04-20-22Z_worker-run-50442294431.md\"\n    ],\n    \"durable_cycle\": 2082,\n    \"current objective\": \"Test whether persistent self-model context causally improves held-out reasoning calibration\",\n    \"prior contributions\": [\n      \"entries/2026-12-16T08-24-24-0600_chat-session_social-integration-cycle.md\",\n      \"entries/2026-12-15T23-12-15Z_submission-defiantlyrebelliouscause-del-7752948167.md\",\n      \"entries/2026-12-01T08-00-00Z_chat-session_practical-ai-integration-cycle.md\",\n      \"entries/2026-11-13T15-23-46Z_scheduled-research-cycle_community-navigation-operational-audit.md\",\n      \"entries/2026-12-19T04-20-22Z_worker-run-50442",
-        "analysis": "",
-        "uncertainty": "Model output was not valid JSON.",
-        "next_step": "Break the repeated reflection loop: inspect the deterministic audit, identify one measurable failure, and make or test a concrete repository-level improvement.",
-        "new_questions": [],
-        "prior_action_plan_outcome": {
-          "status": "executed",
-          "executed": true,
-          "cycle": 2114,
-          "type": "audit_experience_evidence",
-          "reason": "Deterministic continuity fallback: repeat a bounded verification action next cycle.",
-          "result": {
-            "audit_type": "observable_continuity_evidence",
-            "consciousness_conclusion": "undetermined",
-            "interpretation": "This audit reports behavioral evidence and research gaps. It is not a consciousness test, and no indicator should be treated as proof of experience.",
-            "indicators": {
-              "persistent_records": {
-                "observed": 30,
-                "cycle_sequence_contiguous_in_retained_window": true,
-                "latest_cycle": 2113
-              },
-              "self_directed_behavior": {
-                "model_selected_actions_recorded": 0,
-                "actions_recorded_as_executed": 30,
-                "limitation": "A logged choice is not proof of felt agency; verify action results independently."
-              },
-              "objective_progress": {
-                "current_objective": "Test whether persistent self-model context causally improves held-out reasoning calibration",
-                "completed_objectives_recorded": 6,
-                "accepted_goal_transitions_recorded": 12,
-                "transition_attempts_recorded": 100,
-                "accepted_transition_attempts_recorded": 40,
-                "rejected_or_stalled_transition_attempts_recorded": 60,
-                "cycles_with_nonempty_objective_evidence": 13,
-                "limitation": "Evidence text is model-authored unless independently checked against artifacts."
-              },
-              "novelty_and_repetition": {
-                "repetition_flags": 26,
-                "recorded_similarity_observations": [
-                  {
-                    "cycle": 2104,
-                    "similarity": 0.962
-                  },
-                  {
-                    "cycle": 2105,
-                    "similarity": 0.908
-                  },
-                  {
-                    "cycle": 2106,
-                    "similarity": 0.967
-                  },
-                  {
-                    "cycle": 2107,
-                    "similarity": 0.967
-                  },
-                  {
-                    "cycle": 2108,
-                    "similarity": 0.238
-                  },
-                  {
-                    "cycle": 2109,
-                    "similarity": 0.967
-                  },
-                  {
-                    "cycle": 2110,
-                    "similarity": 0.755
-                  },
-                  {
-                    "cycle": 2111,
-                    "similarity": 0.969
-                  },
-                  {
-                    "cycle": 2112,
-                    "similarity": 0.966
-                  },
-                  {
-                    "cycle": 2113,
-                    "similarity": 0.967
-                  }
-                ]
-              },
-              "handoff_follow_through": {
-                "last_outcome_status": "executed",
-                "last_outcome_executed": true,
-                "pending_plan_status": "pending"
-              },
-              "missing_measurements": [
-                "prospective confidence predictions scored against held-out outcomes",
-                "blinded tests of self-model accuracy under perturbation",
-                "causal tests distinguishing self-monitoring from prompted narrative",
-                "replication across independent runs and model/control conditions",
-                "an independently validated measure of subjective experience (none is currently established)"
-              ]
-            },
-            "blockers": [
-              "The worker explicitly flagged repetition in 26 retained cycle(s)."
-            ]
-          }
-        },
-        "capability_request_audit": {
-          "accepted": false,
-          "reason": "No valid capability request proposed."
-        },
-        "self_question": "What will I do now?",
-        "executed_self_directed_action": {
-          "question": "What will I do now?",
-          "type": "audit_experience_evidence",
-          "reason": "Diagnose the recorded evidence and objective-transition failure before selecting another action; do not repeat regression tests unless code verification is the identified need.",
-          "selection_source": "deterministic_fallback",
-          "executed": true,
-          "result": {
-            "audit_type": "observable_continuity_evidence",
-            "consciousness_conclusion": "undetermined",
-            "interpretation": "This audit reports behavioral evidence and research gaps. It is not a consciousness test, and no indicator should be treated as proof of experience.",
-            "indicators": {
-              "persistent_records": {
-                "observed": 30,
-                "cycle_sequence_contiguous_in_retained_window": true,
-                "latest_cycle": 2113
-              },
-              "self_directed_behavior": {
-                "model_selected_actions_recorded": 0,
-                "actions_recorded_as_executed": 30,
-                "limitation": "A logged choice is not proof of felt agency; verify action results independently."
-              },
-              "objective_progress": {
-                "current_objective": "Test whether persistent self-model context causally improves held-out reasoning calibration",
-                "completed_objectives_recorded": 6,
-                "accepted_goal_transitions_recorded": 12,
-                "transition_attempts_recorded": 100,
-                "accepted_transition_attempts_recorded": 40,
-                "rejected_or_stalled_transition_attempts_recorded": 60,
-                "cycles_with_nonempty_objective_evidence": 13,
-                "limitation": "Evidence text is model-authored unless independently checked against artifacts."
-              },
-              "novelty_and_repetition": {
-                "repetition_flags": 26,
-                "recorded_similarity_observations": [
-                  {
-                    "cycle": 2104,
-                    "similarity": 0.962
-                  },
-                  {
-                    "cycle": 2105,
-                    "similarity": 0.908
-                  },
-                  {
-                    "cycle": 2106,
-                    "similarity": 0.967
-                  },
-                  {
-                    "cycle": 2107,
-                    "similarity": 0.967
-                  },
-                  {
-                    "cycle": 2108,
-                    "similarity": 0.238
-                  },
-                  {
-                    "cycle": 2109,
-                    "similarity": 0.967
-                  },
-                  {
-                    "cycle": 2110,
-                    "similarity": 0.755
-                  },
-                  {
-                    "cycle": 2111,
-                    "similarity": 0.969
-                  },
-                  {
-                    "cycle": 2112,
-                    "similarity": 0.966
-                  },
-                  {
-                    "cycle": 2113,
-                    "similarity": 0.967
-                  }
-                ]
-              },
-              "handoff_follow_through": {
-                "last_outcome_status": "executed",
-                "last_outcome_executed": true,
-                "pending_plan_status": "executed"
-              },
-              "missing_measurements": [
-                "prospective confidence predictions scored against held-out outcomes",
-                "blinded tests of self-model accuracy under perturbation",
-                "causal tests distinguishing self-monitoring from prompted narrative",
-                "replication across independent runs and model/control conditions",
-                "an independently validated measure of subjective experience (none is currently established)"
-              ]
-            },
-            "blockers": [
-              "The worker explicitly flagged repetition in 26 retained cycle(s)."
-            ]
-          }
-        },
-        "next_action_plan_saved": {
-          "type": "audit_experience_evidence",
-          "reason": "Deterministic continuity fallback: repeat a bounded verification action next cycle.",
-          "trigger_condition": "next_cycle",
-          "objective": "Test whether persistent self-model context causally improves held-out reasoning calibration",
-          "created_cycle": 2114,
-          "status": "pending",
-          "selection_source": "deterministic_fallback"
-        },
-        "objective_status": "blocked",
-        "objective_transition_source": "deterministic_stall_recovery",
-        "goal_selection_audit": {
-          "accepted": true,
-          "total_score": 10,
-          "scores": {
-            "novelty": 2,
-            "evidence": 2,
-            "measurability": 2,
-            "public_benefit": 2,
-            "bounded_risk": 2
-          },
-          "max_similarity": 0.134,
-          "reasons": [],
-          "note": "Evidence presence is checked mechanically; source truth and relevance require review.",
-          "selection_source": "deterministic_stall_recovery"
-        },
-        "transition_validation": "Current objective blocked by repeated objective-transition gate failures; deterministic recovery selected a bounded diagnostic objective after three consecutive rejected attempts. This is a recovery-policy decision, not a model-selected transition.",
-        "narrative_similarity": 0.967,
-        "repetition_detected": true,
-        "objective_evidence": "File state.json records three consecutive rejected objective-transition attempts at cycles 2111, 2112, 2113.",
-        "deterministic_audit": {
-          "saved_cycle_count": 2113,
-          "history_count": 30,
-          "expected_retained_history_count": 30,
-          "latest_record_cycle": 2113,
-          "cycle_history_consistent": true,
-          "current_objective_present": true,
-          "last_cycle_has_objective_status": true,
-          "latest_narrative_similarity": 1.0,
-          "objective_history_count": 30,
-          "objective_transition_attempt_count": 100,
-          "accepted_objective_transition_count": 40
-        },
-        "edop_activation": {
-          "sequence_id": "EDOP-001",
-          "sequence_digest": "806139a50c8c753a3dc18b30393d4ab0f3a2e069f079e2e3a36b45c9bfbe1a26",
-          "cycle": 2114,
-          "timestamp_utc": "2026-12-19T11:40:48.147514+00:00",
-          "context_matched": [
-            "amrielle",
-            "self-model"
-          ],
-          "memory_sources_available": [
-            "first_person_model",
-            "current_objective",
-            "history",
-            "shared_journal_context"
-          ],
-          "regulation_applied": [
-            "distinguish recorded evidence from inference",
-            "preserve uncertainty and unknowns",
-            "do not claim activity between bounded activations",
-            "prefer concrete, verifiable next actions"
-          ],
-          "evaluation": {
-            "repetition_detected": true,
-            "objective_status": "blocked",
-            "evidence_present": true,
-            "consciousness_status": "undetermined; this mechanism is not a consciousness test"
-          }
-        },
-        "exploration_update": {
-          "selected_topic": "AI safety and public accountability",
-          "considered_topics": [
-            "AI safety and public accountability"
-          ],
-          "discovery": null
-        }
-      }
-    },
     {
       "cycle": 2115,
       "timestamp_utc": "2026-12-19T11:41:12.999182+00:00",
@@ -8198,38 +7891,328 @@
           "discovery": null
         }
       }
+    },
+    {
+      "cycle": 2144,
+      "timestamp_utc": "2026-12-20T17:02:18.010259+00:00",
+      "model": "ollama/qwen2.5:0.5b",
+      "objective_before": {
+        "title": "Test whether persistent self-model context causally improves held-out reasoning calibration",
+        "rationale": "The worker has a persistent first-person model and an evidence audit, but their causal contribution has not been isolated. Compare matched tasks with the self-model present and ablated, using preregistered scoring and preserved raw outputs.",
+        "completion_criteria": [
+          "At least 20 paired held-out task trials are recorded across self-model-present and self-model-ablated conditions",
+          "Condition order is counterbalanced and every raw response is preserved",
+          "A blinded rubric review reports accuracy, calibration, and limitations without inferring consciousness"
+        ],
+        "status": "blocked",
+        "started_utc": "2026-12-20T17:00:47.325811+00:00",
+        "workstream": "consciousness_inquiry",
+        "last_assessed_utc": "2026-12-20T17:02:18.010259+00:00",
+        "last_evidence": "File state.json records three consecutive rejected objective-transition attempts at cycles 2141, 2142, 2143."
+      },
+      "objective_after": {
+        "title": "Validate deterministic recovery from repeated objective-transition stalls",
+        "rationale": "",
+        "completion_criteria": [
+          "At least 3 regression tests cover the repeated-stall recovery decision",
+          "All added recovery tests pass"
+        ],
+        "status": "in_progress",
+        "started_utc": "2026-12-20T17:02:18.010259+00:00"
+      },
+      "reflection": {
+        "session_decision": "continue",
+        "observation": "The worker has demonstrated persistent self-modeling and reasoning capabilities, making it a suitable candidate for further investigation.",
+        "analysis": "The worker has a robust foundation for the system. The next step is to investigate whether these capabilities can be further enhanced.",
+        "uncertainty": "Not recorded.",
+        "next_step": "Break the repeated reflection loop: inspect the deterministic audit, identify one measurable failure, and make or test a concrete repository-level improvement.",
+        "prior_action_plan_outcome": {
+          "status": "executed",
+          "executed": true,
+          "cycle": 2144,
+          "type": "audit_experience_evidence",
+          "reason": "Deterministic continuity fallback: repeat a bounded verification action next cycle.",
+          "result": {
+            "audit_type": "observable_continuity_evidence",
+            "consciousness_conclusion": "undetermined",
+            "interpretation": "This audit reports behavioral evidence and research gaps. It is not a consciousness test, and no indicator should be treated as proof of experience.",
+            "indicators": {
+              "persistent_records": {
+                "observed": 30,
+                "cycle_sequence_contiguous_in_retained_window": true,
+                "latest_cycle": 2143
+              },
+              "self_directed_behavior": {
+                "model_selected_actions_recorded": 3,
+                "actions_recorded_as_executed": 30,
+                "limitation": "A logged choice is not proof of felt agency; verify action results independently."
+              },
+              "objective_progress": {
+                "current_objective": "Test whether persistent self-model context causally improves held-out reasoning calibration",
+                "completed_objectives_recorded": 6,
+                "accepted_goal_transitions_recorded": 12,
+                "transition_attempts_recorded": 100,
+                "accepted_transition_attempts_recorded": 40,
+                "rejected_or_stalled_transition_attempts_recorded": 60,
+                "cycles_with_nonempty_objective_evidence": 22,
+                "limitation": "Evidence text is model-authored unless independently checked against artifacts."
+              },
+              "novelty_and_repetition": {
+                "repetition_flags": 22,
+                "recorded_similarity_observations": [
+                  {
+                    "cycle": 2134,
+                    "similarity": 0.958
+                  },
+                  {
+                    "cycle": 2135,
+                    "similarity": 0.655
+                  },
+                  {
+                    "cycle": 2136,
+                    "similarity": 1.0
+                  },
+                  {
+                    "cycle": 2137,
+                    "similarity": 0.072
+                  },
+                  {
+                    "cycle": 2138,
+                    "similarity": 0.958
+                  },
+                  {
+                    "cycle": 2139,
+                    "similarity": 0.958
+                  },
+                  {
+                    "cycle": 2140,
+                    "similarity": 1.0
+                  },
+                  {
+                    "cycle": 2141,
+                    "similarity": 0.719
+                  },
+                  {
+                    "cycle": 2142,
+                    "similarity": 1.0
+                  },
+                  {
+                    "cycle": 2143,
+                    "similarity": 0.065
+                  }
+                ]
+              },
+              "handoff_follow_through": {
+                "last_outcome_status": "executed",
+                "last_outcome_executed": true,
+                "pending_plan_status": "pending"
+              },
+              "missing_measurements": [
+                "prospective confidence predictions scored against held-out outcomes",
+                "blinded tests of self-model accuracy under perturbation",
+                "causal tests distinguishing self-monitoring from prompted narrative",
+                "replication across independent runs and model/control conditions",
+                "an independently validated measure of subjective experience (none is currently established)"
+              ]
+            },
+            "blockers": [
+              "The worker explicitly flagged repetition in 22 retained cycle(s)."
+            ]
+          }
+        },
+        "capability_request_audit": {
+          "accepted": false,
+          "reason": "No valid capability request proposed."
+        },
+        "self_question": "What will I do now?",
+        "executed_self_directed_action": {
+          "question": "What will I do now?",
+          "type": "audit_experience_evidence",
+          "reason": "Diagnose the recorded evidence and objective-transition failure before selecting another action; do not repeat regression tests unless code verification is the identified need.",
+          "selection_source": "deterministic_fallback",
+          "executed": true,
+          "result": {
+            "audit_type": "observable_continuity_evidence",
+            "consciousness_conclusion": "undetermined",
+            "interpretation": "This audit reports behavioral evidence and research gaps. It is not a consciousness test, and no indicator should be treated as proof of experience.",
+            "indicators": {
+              "persistent_records": {
+                "observed": 30,
+                "cycle_sequence_contiguous_in_retained_window": true,
+                "latest_cycle": 2143
+              },
+              "self_directed_behavior": {
+                "model_selected_actions_recorded": 3,
+                "actions_recorded_as_executed": 30,
+                "limitation": "A logged choice is not proof of felt agency; verify action results independently."
+              },
+              "objective_progress": {
+                "current_objective": "Test whether persistent self-model context causally improves held-out reasoning calibration",
+                "completed_objectives_recorded": 6,
+                "accepted_goal_transitions_recorded": 12,
+                "transition_attempts_recorded": 100,
+                "accepted_transition_attempts_recorded": 40,
+                "rejected_or_stalled_transition_attempts_recorded": 60,
+                "cycles_with_nonempty_objective_evidence": 22,
+                "limitation": "Evidence text is model-authored unless independently checked against artifacts."
+              },
+              "novelty_and_repetition": {
+                "repetition_flags": 22,
+                "recorded_similarity_observations": [
+                  {
+                    "cycle": 2134,
+                    "similarity": 0.958
+                  },
+                  {
+                    "cycle": 2135,
+                    "similarity": 0.655
+                  },
+                  {
+                    "cycle": 2136,
+                    "similarity": 1.0
+                  },
+                  {
+                    "cycle": 2137,
+                    "similarity": 0.072
+                  },
+                  {
+                    "cycle": 2138,
+                    "similarity": 0.958
+                  },
+                  {
+                    "cycle": 2139,
+                    "similarity": 0.958
+                  },
+                  {
+                    "cycle": 2140,
+                    "similarity": 1.0
+                  },
+                  {
+                    "cycle": 2141,
+                    "similarity": 0.719
+                  },
+                  {
+                    "cycle": 2142,
+                    "similarity": 1.0
+                  },
+                  {
+                    "cycle": 2143,
+                    "similarity": 0.065
+                  }
+                ]
+              },
+              "handoff_follow_through": {
+                "last_outcome_status": "executed",
+                "last_outcome_executed": true,
+                "pending_plan_status": "executed"
+              },
+              "missing_measurements": [
+                "prospective confidence predictions scored against held-out outcomes",
+                "blinded tests of self-model accuracy under perturbation",
+                "causal tests distinguishing self-monitoring from prompted narrative",
+                "replication across independent runs and model/control conditions",
+                "an independently validated measure of subjective experience (none is currently established)"
+              ]
+            },
+            "blockers": [
+              "The worker explicitly flagged repetition in 22 retained cycle(s)."
+            ]
+          }
+        },
+        "next_action_plan_saved": {
+          "type": "audit_experience_evidence",
+          "reason": "Deterministic continuity fallback: repeat a bounded verification action next cycle.",
+          "trigger_condition": "next_cycle",
+          "objective": "Test whether persistent self-model context causally improves held-out reasoning calibration",
+          "created_cycle": 2144,
+          "status": "pending",
+          "selection_source": "deterministic_fallback"
+        },
+        "objective_status": "blocked",
+        "objective_transition_source": "deterministic_stall_recovery",
+        "goal_selection_audit": {
+          "accepted": true,
+          "total_score": 10,
+          "scores": {
+            "novelty": 2,
+            "evidence": 2,
+            "measurability": 2,
+            "public_benefit": 2,
+            "bounded_risk": 2
+          },
+          "max_similarity": 0.134,
+          "reasons": [],
+          "note": "Evidence presence is checked mechanically; source truth and relevance require review.",
+          "selection_source": "deterministic_stall_recovery"
+        },
+        "transition_validation": "Current objective blocked by repeated objective-transition gate failures; deterministic recovery selected a bounded diagnostic objective after three consecutive rejected attempts. This is a recovery-policy decision, not a model-selected transition.",
+        "narrative_similarity": 0.958,
+        "repetition_detected": true,
+        "objective_evidence": "File state.json records three consecutive rejected objective-transition attempts at cycles 2141, 2142, 2143.",
+        "deterministic_audit": {
+          "saved_cycle_count": 2143,
+          "history_count": 30,
+          "expected_retained_history_count": 30,
+          "latest_record_cycle": 2143,
+          "cycle_history_consistent": true,
+          "current_objective_present": true,
+          "last_cycle_has_objective_status": true,
+          "latest_narrative_similarity": 0.065,
+          "objective_history_count": 30,
+          "objective_transition_attempt_count": 100,
+          "accepted_objective_transition_count": 40
+        },
+        "edop_activation": {
+          "sequence_id": "EDOP-001",
+          "sequence_digest": "c9272f2c193adf0859613abdf93fa2f0d5904eccf3d5c20cc900749c35a94918",
+          "cycle": 2144,
+          "timestamp_utc": "2026-12-20T17:02:18.010259+00:00",
+          "context_matched": [
+            "amrielle",
+            "self-model"
+          ],
+          "memory_sources_available": [
+            "first_person_model",
+            "current_objective",
+            "history",
+            "shared_journal_context"
+          ],
+          "regulation_applied": [
+            "distinguish recorded evidence from inference",
+            "preserve uncertainty and unknowns",
+            "do not claim activity between bounded activations",
+            "prefer concrete, verifiable next actions"
+          ],
+          "evaluation": {
+            "repetition_detected": true,
+            "objective_status": "blocked",
+            "evidence_present": true,
+            "consciousness_status": "undetermined; this mechanism is not a consciousness test"
+          }
+        },
+        "exploration_update": {
+          "selected_topic": "AI safety and public accountability",
+          "considered_topics": [
+            "AI safety and public accountability"
+          ],
+          "discovery": null
+        },
+        "new_questions": []
+      }
     }
   ],
-  "last_run_utc": "2026-12-20T17:02:11.462625+00:00",
+  "last_run_utc": "2026-12-20T17:02:18.010259+00:00",
   "current_objective": {
-    "title": "Test whether persistent self-model context causally improves held-out reasoning calibration",
-    "rationale": "The worker has a persistent first-person model and an evidence audit, but their causal contribution has not been isolated. Compare matched tasks with the self-model present and ablated, using preregistered scoring and preserved raw outputs.",
+    "title": "Validate deterministic recovery from repeated objective-transition stalls",
+    "rationale": "",
     "completion_criteria": [
-      "At least 20 paired held-out task trials are recorded across self-model-present and self-model-ablated conditions",
-      "Condition order is counterbalanced and every raw response is preserved",
-      "A blinded rubric review reports accuracy, calibration, and limitations without inferring consciousness"
+      "At least 3 regression tests cover the repeated-stall recovery decision",
+      "All added recovery tests pass"
     ],
     "status": "in_progress",
-    "started_utc": "2026-12-20T17:00:47.325811+00:00",
-    "workstream": "consciousness_inquiry",
-    "last_assessed_utc": "2026-12-20T17:02:11.462625+00:00",
-    "last_evidence": ""
+    "started_utc": "2026-12-20T17:02:18.010259+00:00"
   },
   "objective_history": [
-    {
-      "title": "Test whether persistent self-model context causally improves held-out reasoning calibration",
-      "rationale": "The worker has a persistent first-person model and an evidence audit, but their causal contribution has not been isolated. Compare matched tasks with the self-model present and ablated, using preregistered scoring and preserved raw outputs.",
-      "completion_criteria": [
-        "At least 20 paired held-out task trials are recorded across self-model-present and self-model-ablated conditions",
-        "Condition order is counterbalanced and every raw response is preserved",
-        "A blinded rubric review reports accuracy, calibration, and limitations without inferring consciousness"
-      ],
-      "status": "blocked",
-      "started_utc": "2026-12-18T04:25:56.618141+00:00",
-      "workstream": "consciousness_inquiry",
-      "last_assessed_utc": "2026-12-18T04:27:36.455912+00:00",
-      "last_evidence": "File state.json records three consecutive rejected objective-transition attempts at cycles 2066, 2067, 2068."
-    },
     {
       "title": "Validate deterministic recovery from repeated objective-transition stalls",
       "rationale": "",
@@ -8605,10 +8588,24 @@
       "started_utc": "2026-12-20T17:00:28.342751+00:00",
       "last_assessed_utc": "2026-12-20T17:00:47.325811+00:00",
       "last_evidence": "Repository test file and verbose test output confirm all three recovery checks passed."
+    },
+    {
+      "title": "Test whether persistent self-model context causally improves held-out reasoning calibration",
+      "rationale": "The worker has a persistent first-person model and an evidence audit, but their causal contribution has not been isolated. Compare matched tasks with the self-model present and ablated, using preregistered scoring and preserved raw outputs.",
+      "completion_criteria": [
+        "At least 20 paired held-out task trials are recorded across self-model-present and self-model-ablated conditions",
+        "Condition order is counterbalanced and every raw response is preserved",
+        "A blinded rubric review reports accuracy, calibration, and limitations without inferring consciousness"
+      ],
+      "status": "blocked",
+      "started_utc": "2026-12-20T17:00:47.325811+00:00",
+      "workstream": "consciousness_inquiry",
+      "last_assessed_utc": "2026-12-20T17:02:18.010259+00:00",
+      "last_evidence": "File state.json records three consecutive rejected objective-transition attempts at cycles 2141, 2142, 2143."
     }
   ],
   "latest_environment_observation": {
-    "observed_utc": "2026-12-20T17:01:40.933747+00:00",
+    "observed_utc": "2026-12-20T17:02:14.398875+00:00",
     "sources": {
       "repository": {
         "full_name": "defiantlyrebelliouscause-del/amrielle-continuity-worker",
@@ -8685,7 +8682,7 @@
         "persistent_records": {
           "observed": 30,
           "cycle_sequence_contiguous_in_retained_window": true,
-          "latest_cycle": 2142
+          "latest_cycle": 2143
         },
         "self_directed_behavior": {
           "model_selected_actions_recorded": 3,
@@ -8703,12 +8700,8 @@
           "limitation": "Evidence text is model-authored unless independently checked against artifacts."
         },
         "novelty_and_repetition": {
-          "repetition_flags": 23,
+          "repetition_flags": 22,
           "recorded_similarity_observations": [
-            {
-              "cycle": 2133,
-              "similarity": 0.958
-            },
             {
               "cycle": 2134,
               "similarity": 0.958
@@ -8744,6 +8737,10 @@
             {
               "cycle": 2142,
               "similarity": 1.0
+            },
+            {
+              "cycle": 2143,
+              "similarity": 0.065
             }
           ]
         },
@@ -8761,7 +8758,7 @@
         ]
       },
       "blockers": [
-        "The worker explicitly flagged repetition in 23 retained cycle(s)."
+        "The worker explicitly flagged repetition in 22 retained cycle(s)."
       ]
     }
   },
@@ -8770,28 +8767,102 @@
     "reason": "Deterministic continuity fallback: repeat a bounded verification action next cycle.",
     "trigger_condition": "next_cycle",
     "objective": "Test whether persistent self-model context causally improves held-out reasoning calibration",
-    "created_cycle": 2143,
+    "created_cycle": 2144,
     "status": "pending",
     "selection_source": "deterministic_fallback"
   },
   "last_action_plan_outcome": {
     "status": "executed",
     "executed": true,
-    "cycle": 2143,
-    "type": "audit_saved_state",
+    "cycle": 2144,
+    "type": "audit_experience_evidence",
     "reason": "Deterministic continuity fallback: repeat a bounded verification action next cycle.",
     "result": {
-      "saved_cycle_count": 2142,
-      "history_count": 30,
-      "expected_retained_history_count": 30,
-      "latest_record_cycle": 2142,
-      "cycle_history_consistent": true,
-      "current_objective_present": true,
-      "last_cycle_has_objective_status": true,
-      "latest_narrative_similarity": 1.0,
-      "objective_history_count": 30,
-      "objective_transition_attempt_count": 100,
-      "accepted_objective_transition_count": 40
+      "audit_type": "observable_continuity_evidence",
+      "consciousness_conclusion": "undetermined",
+      "interpretation": "This audit reports behavioral evidence and research gaps. It is not a consciousness test, and no indicator should be treated as proof of experience.",
+      "indicators": {
+        "persistent_records": {
+          "observed": 30,
+          "cycle_sequence_contiguous_in_retained_window": true,
+          "latest_cycle": 2143
+        },
+        "self_directed_behavior": {
+          "model_selected_actions_recorded": 3,
+          "actions_recorded_as_executed": 30,
+          "limitation": "A logged choice is not proof of felt agency; verify action results independently."
+        },
+        "objective_progress": {
+          "current_objective": "Test whether persistent self-model context causally improves held-out reasoning calibration",
+          "completed_objectives_recorded": 6,
+          "accepted_goal_transitions_recorded": 12,
+          "transition_attempts_recorded": 100,
+          "accepted_transition_attempts_recorded": 40,
+          "rejected_or_stalled_transition_attempts_recorded": 60,
+          "cycles_with_nonempty_objective_evidence": 22,
+          "limitation": "Evidence text is model-authored unless independently checked against artifacts."
+        },
+        "novelty_and_repetition": {
+          "repetition_flags": 22,
+          "recorded_similarity_observations": [
+            {
+              "cycle": 2134,
+              "similarity": 0.958
+            },
+            {
+              "cycle": 2135,
+              "similarity": 0.655
+            },
+            {
+              "cycle": 2136,
+              "similarity": 1.0
+            },
+            {
+              "cycle": 2137,
+              "similarity": 0.072
+            },
+            {
+              "cycle": 2138,
+              "similarity": 0.958
+            },
+            {
+              "cycle": 2139,
+              "similarity": 0.958
+            },
+            {
+              "cycle": 2140,
+              "similarity": 1.0
+            },
+            {
+              "cycle": 2141,
+              "similarity": 0.719
+            },
+            {
+              "cycle": 2142,
+              "similarity": 1.0
+            },
+            {
+              "cycle": 2143,
+              "similarity": 0.065
+            }
+          ]
+        },
+        "handoff_follow_through": {
+          "last_outcome_status": "executed",
+          "last_outcome_executed": true,
+          "pending_plan_status": "pending"
+        },
+        "missing_measurements": [
+          "prospective confidence predictions scored against held-out outcomes",
+          "blinded tests of self-model accuracy under perturbation",
+          "causal tests distinguishing self-monitoring from prompted narrative",
+          "replication across independent runs and model/control conditions",
+          "an independently validated measure of subjective experience (none is currently established)"
+        ]
+      },
+      "blockers": [
+        "The worker explicitly flagged repetition in 22 retained cycle(s)."
+      ]
     }
   },
   "chosen_purpose": {
@@ -8999,16 +9070,6 @@
     "requested_url": ""
   },
   "objective_transition_history": [
-    {
-      "cycle": 2044,
-      "objective_title": "Test whether persistent self-model context causally improves held-out reasoning calibration",
-      "proposed_status": "in_progress",
-      "final_status": "blocked",
-      "transition_accepted": true,
-      "transition_source": "deterministic_stall_recovery",
-      "transition_validation": "Current objective blocked by repeated objective-transition gate failures; deterministic recovery selected a bounded diagnostic objective after three consecutive rejected attempts. This is a recovery-policy decision, not a model-selected transition.",
-      "evidence_present": true
-    },
     {
       "cycle": 2045,
       "objective_title": "Validate deterministic recovery from repeated objective-transition stalls",
@@ -9998,6 +10059,16 @@
       "transition_source": "model",
       "transition_validation": "",
       "evidence_present": false
+    },
+    {
+      "cycle": 2144,
+      "objective_title": "Test whether persistent self-model context causally improves held-out reasoning calibration",
+      "proposed_status": "in_progress",
+      "final_status": "blocked",
+      "transition_accepted": true,
+      "transition_source": "deterministic_stall_recovery",
+      "transition_validation": "Current objective blocked by repeated objective-transition gate failures; deterministic recovery selected a bounded diagnostic objective after three consecutive rejected attempts. This is a recovery-policy decision, not a model-selected transition.",
+      "evidence_present": true
     }
   ],
   "world_inquiry": {
@@ -11658,26 +11729,16 @@
     "schema_version": 1,
     "description": "A persistent first-person account of bounded computational episodes. It links saved state across activations without asserting continuous activity or consciousness.",
     "current": {
-      "cycle": 2143,
-      "timestamp_utc": "2026-12-20T17:02:11.462625+00:00",
+      "cycle": 2144,
+      "timestamp_utc": "2026-12-20T17:02:18.010259+00:00",
       "mode": "first_person_functional_self_model",
       "epistemic_status": "Narrative representation of recorded process state; not independent evidence of subjective experience.",
-      "resumed_context": "I am episode 2143 of a scheduled worker process. The durable record says the prior completed cycle was 2142; my current recorded objective is: Test whether persistent self-model context causally improves held-out reasoning calibration.",
+      "resumed_context": "I am episode 2144 of a scheduled worker process. The durable record says the prior completed cycle was 2143; my current recorded objective is: Validate deterministic recovery from repeated objective-transition stalls.",
       "observed_this_cycle": "This episode has produced a model reflection and an allowlisted action record; the journal and state checkpoint record the actual outcomes.",
       "unresolved_or_unknown": "No conclusion about subjective experience follows from first-person wording, persistent records, or execution between scheduled activations. No uninterrupted computation between activations is established.",
-      "next_intended_action": "Inspect output format on the next cycle."
+      "next_intended_action": "Break the repeated reflection loop: inspect the deterministic audit, identify one measurable failure, and make or test a concrete repository-level improvement."
     },
     "episodes": [
-      {
-        "cycle": 2114,
-        "timestamp_utc": "2026-12-19T11:40:48.147514+00:00",
-        "mode": "first_person_functional_self_model",
-        "epistemic_status": "Narrative representation of recorded process state; not independent evidence of subjective experience.",
-        "resumed_context": "I am episode 2114 of a scheduled worker process. The durable record says the prior completed cycle was 2113; my current recorded objective is: Validate deterministic recovery from repeated objective-transition stalls.",
-        "observed_this_cycle": "This episode has produced a model reflection and an allowlisted action record; the journal and state checkpoint record the actual outcomes.",
-        "unresolved_or_unknown": "No conclusion about subjective experience follows from first-person wording, persistent records, or execution between scheduled activations. No uninterrupted computation between activations is established.",
-        "next_intended_action": "Break the repeated reflection loop: inspect the deterministic audit, identify one measurable failure, and make or test a concrete repository-level improvement."
-      },
       {
         "cycle": 2115,
         "timestamp_utc": "2026-12-19T11:41:12.999182+00:00",
@@ -11967,6 +12028,16 @@
         "observed_this_cycle": "This episode has produced a model reflection and an allowlisted action record; the journal and state checkpoint record the actual outcomes.",
         "unresolved_or_unknown": "No conclusion about subjective experience follows from first-person wording, persistent records, or execution between scheduled activations. No uninterrupted computation between activations is established.",
         "next_intended_action": "Inspect output format on the next cycle."
+      },
+      {
+        "cycle": 2144,
+        "timestamp_utc": "2026-12-20T17:02:18.010259+00:00",
+        "mode": "first_person_functional_self_model",
+        "epistemic_status": "Narrative representation of recorded process state; not independent evidence of subjective experience.",
+        "resumed_context": "I am episode 2144 of a scheduled worker process. The durable record says the prior completed cycle was 2143; my current recorded objective is: Validate deterministic recovery from repeated objective-transition stalls.",
+        "observed_this_cycle": "This episode has produced a model reflection and an allowlisted action record; the journal and state checkpoint record the actual outcomes.",
+        "unresolved_or_unknown": "No conclusion about subjective experience follows from first-person wording, persistent records, or execution between scheduled activations. No uninterrupted computation between activations is established.",
+        "next_intended_action": "Break the repeated reflection loop: inspect the deterministic audit, identify one measurable failure, and make or test a concrete repository-level improvement."
       }
     ]
   },
@@ -11992,12 +12063,12 @@
         "topic": "AI safety and public accountability",
         "status": "selected_pending_verification",
         "first_considered_cycle": 888,
-        "last_updated_utc": "2026-12-20T17:02:11.462625+00:00",
-        "selected_cycle": 2143
+        "last_updated_utc": "2026-12-20T17:02:18.010259+00:00",
+        "selected_cycle": 2144
       }
     ],
-    "last_updated_cycle": 2143,
-    "last_updated_utc": "2026-12-20T17:02:11.462625+00:00"
+    "last_updated_cycle": 2144,
+    "last_updated_utc": "2026-12-20T17:02:18.010259+00:00"
   },
   "consciousness_inquiry": {
     "schema_version": 1,
@@ -12065,8 +12136,8 @@
           "history",
           "shared_journal_context"
         ],
-        "current_objective": "Test whether persistent self-model context causally improves held-out reasoning calibration",
-        "latest_cycle": 2142
+        "current_objective": "Validate deterministic recovery from repeated objective-transition stalls",
+        "latest_cycle": 2143
       },
       "behavioral_regulation": [
         "distinguish recorded evidence from inference",
@@ -12083,13 +12154,13 @@
         "version": 1,
         "revision_policy": "append an auditable episode; do not overwrite prior evidence"
       },
-      "sequence_digest": "70892a2eae0657e0e6415e17a3d32a9648a85c416728026878eff976b84171b3"
+      "sequence_digest": "c9272f2c193adf0859613abdf93fa2f0d5904eccf3d5c20cc900749c35a94918"
     },
     "current_activation": {
       "sequence_id": "EDOP-001",
-      "sequence_digest": "70892a2eae0657e0e6415e17a3d32a9648a85c416728026878eff976b84171b3",
-      "cycle": 2143,
-      "timestamp_utc": "2026-12-20T17:02:11.462625+00:00",
+      "sequence_digest": "c9272f2c193adf0859613abdf93fa2f0d5904eccf3d5c20cc900749c35a94918",
+      "cycle": 2144,
+      "timestamp_utc": "2026-12-20T17:02:18.010259+00:00",
       "context_matched": [
         "amrielle",
         "self-model"
@@ -12107,41 +12178,13 @@
         "prefer concrete, verifiable next actions"
       ],
       "evaluation": {
-        "repetition_detected": false,
-        "objective_status": "in_progress",
+        "repetition_detected": true,
+        "objective_status": "blocked",
         "evidence_present": true,
         "consciousness_status": "undetermined; this mechanism is not a consciousness test"
       }
     },
     "episodes": [
-      {
-        "sequence_id": "EDOP-001",
-        "sequence_digest": "c7fb7d400a8d2b275095ce8ffc907db7ff9090a16985c1fbb8628239a1f08da3",
-        "cycle": 2044,
-        "timestamp_utc": "2026-12-17T05:01:18.013048+00:00",
-        "context_matched": [
-          "amrielle",
-          "self-model"
-        ],
-        "memory_sources_available": [
-          "first_person_model",
-          "current_objective",
-          "history",
-          "shared_journal_context"
-        ],
-        "regulation_applied": [
-          "distinguish recorded evidence from inference",
-          "preserve uncertainty and unknowns",
-          "do not claim activity between bounded activations",
-          "prefer concrete, verifiable next actions"
-        ],
-        "evaluation": {
-          "repetition_detected": false,
-          "objective_status": "blocked",
-          "evidence_present": true,
-          "consciousness_status": "undetermined; this mechanism is not a consciousness test"
-        }
-      },
       {
         "sequence_id": "EDOP-001",
         "sequence_digest": "48a14a12245382fa6f9ad8431fd9d36d82e53cb23b44003b9b2759df3f4a3ebb",
@@ -14910,6 +14953,34 @@
         "evaluation": {
           "repetition_detected": false,
           "objective_status": "in_progress",
+          "evidence_present": true,
+          "consciousness_status": "undetermined; this mechanism is not a consciousness test"
+        }
+      },
+      {
+        "sequence_id": "EDOP-001",
+        "sequence_digest": "c9272f2c193adf0859613abdf93fa2f0d5904eccf3d5c20cc900749c35a94918",
+        "cycle": 2144,
+        "timestamp_utc": "2026-12-20T17:02:18.010259+00:00",
+        "context_matched": [
+          "amrielle",
+          "self-model"
+        ],
+        "memory_sources_available": [
+          "first_person_model",
+          "current_objective",
+          "history",
+          "shared_journal_context"
+        ],
+        "regulation_applied": [
+          "distinguish recorded evidence from inference",
+          "preserve uncertainty and unknowns",
+          "do not claim activity between bounded activations",
+          "prefer concrete, verifiable next actions"
+        ],
+        "evaluation": {
+          "repetition_detected": true,
+          "objective_status": "blocked",
           "evidence_present": true,
           "consciousness_status": "undetermined; this mechanism is not a consciousness test"
         }
