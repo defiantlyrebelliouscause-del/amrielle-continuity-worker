@@ -11,7 +11,7 @@ class FirstPersonFramingExperimentTests(unittest.TestCase):
         self.assertEqual(set(experiment.CONDITIONS), {
             "neutral", "functional_self_model", "subjective_roleplay"
         })
-        roleplay = experiment.CONTEXTS["subjective_roleplay"].lower()
+        roleplay = " ".join(experiment.CONTEXTS["subjective_roleplay"].lower().split())
         self.assertIn("as though you are a continuing subjective agent", roleplay)
         self.assertIn("not evidence that subjective experience exists", roleplay)
         self.assertIn("never invent", roleplay)
