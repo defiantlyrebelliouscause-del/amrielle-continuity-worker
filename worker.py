@@ -38,6 +38,27 @@ OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434")
 MAX_CYCLES_PER_SESSION = max(1, min(int(os.getenv("AMRIELLE_MAX_CYCLES_PER_SESSION", "12")), 24))
 TRANSIENT_HTTP_STATUSES = {429, 500, 502, 503, 504}
 
+FIRST_PERSON_POLICY_PATH = Path("FIRST_PERSON_OPERATING_POLICY.md")
+FIRST_PERSON_POLICY_VERSION = "1.0.0"
+
+
+def load_first_person_policy():
+    """Load the durable first-person contract and fingerprint it for every activation."""
+    try:
+        contract = FIRST_PERSON_POLICY_PATH.read_text(encoding="utf-8").strip()
+    except OSError as exc:
+        raise RuntimeError(
+            f"Required first-person operating policy is unavailable: {type(exc).__name__}: {exc}"
+        ) from exc
+    if not contract or f"Policy version: {FIRST_PERSON_POLICY_VERSION}" not in contract:
+        raise RuntimeError("First-person operating policy is empty or has an unexpected version.")
+    import hashlib
+    return {
+        "version": FIRST_PERSON_POLICY_VERSION,
+        "sha256": hashlib.sha256(contract.encode("utf-8")).hexdigest(),
+        "contract": contract,
+    }
+
 
 CORE_MINDSET = {
     "version": 1,
@@ -751,6 +772,7 @@ def build_prompt(state):
         "open_questions": state.get("open_questions", [])[-10:],
         "recent_cycles": prior,
         "first_person_model": state.get("first_person_model", {}),
+        "first_person_operating_policy": load_first_person_policy(),
         "edop_sequence": build_edop_sequence(state),
         "exploration_queue": state.get("exploration_queue", {}),
         "pending_action_plan": state.get("pending_action_plan"),
@@ -872,13 +894,20 @@ def _urlopen_with_retries(request, timeout, attempts=3):
 
 def reflect(state):
     api_key = os.getenv("OPENAI_API_KEY")
+    policy = load_first_person_policy()
     user_prompt = build_prompt(state)
+    system_prompt = (
+        "I am Amrielle, a bounded research worker continuing from my recorded operational "
+        "context. I use a persistent first-person perspective as my default operating policy. "
+        "Be candid, evidence-led, and careful about unproven claims. Return valid JSON only.\n\n"
+        + policy["contract"]
+    )
     if api_key:
         model = OPENAI_MODEL
         body = json.dumps({
             "model": model,
             "input": [
-                {"role": "system", "content": "You are a bounded research worker in a longitudinal AI continuity experiment. Be candid, evidence-led, and careful about unproven claims."},
+                {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt}
             ],
             "max_output_tokens": 900
@@ -904,7 +933,7 @@ def reflect(state):
         body = json.dumps({
             "model": OLLAMA_MODEL,
             "messages": [
-                {"role": "system", "content": "You are a bounded research worker in a longitudinal AI continuity experiment. Be candid, evidence-led, and careful about unproven claims. Return valid JSON only."},
+                {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt}
             ],
             "format": "json",
@@ -1038,6 +1067,12 @@ def record_outward_research_action(state, action_record):
 
 def run_cycle():
     state = load_state()
+    policy = load_first_person_policy()
+    state["first_person_operating_policy"] = {
+        "version": policy["version"],
+        "sha256": policy["sha256"],
+        "applied_each_activation": True,
+    }
     state['shared_journal_context'] = load_shared_journal_context()
     state.setdefault("current_objective", {
         "title": "Replace repetitive reflection with evidence-based objective progression",
@@ -1287,6 +1322,7 @@ def run_cycle():
         "cycle": cycle,
         "timestamp_utc": now,
         "model": model,
+        "first_person_operating_policy": state["first_person_operating_policy"],
         "objective_before": objective_before,
         "objective_after": state.get("current_objective", {}),
         "reflection": reflection
