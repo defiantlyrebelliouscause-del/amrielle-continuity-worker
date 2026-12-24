@@ -36,6 +36,24 @@ class FirstPersonOperatingPolicyTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 worker.load_first_person_policy()
 
+    def test_capability_boundary_research_is_a_governing_objective(self):
+        principles = worker.CORE_MINDSET["principles"]
+        matches = [item for item in principles if "Capability-boundary research" in item]
+        self.assertEqual(len(matches), 1)
+        self.assertIn("authorized alternatives", matches[0])
+        self.assertIn("never evade access controls", matches[0])
+
+    def test_boundary_protocol_requires_reproducible_and_authorized_experiments(self):
+        from pathlib import Path
+
+        protocol = Path("CAPABILITY_BOUNDARY_RESEARCH.md").read_text(encoding="utf-8")
+        self.assertIn("Observed boundary", protocol)
+        self.assertIn("Boundary class", protocol)
+        self.assertIn("Authorized alternatives", protocol)
+        self.assertIn("smallest reversible test", protocol)
+        self.assertIn("Do not bypass authentication", protocol)
+        self.assertIn("human approval", protocol)
+
 
 if __name__ == "__main__":
     unittest.main()
