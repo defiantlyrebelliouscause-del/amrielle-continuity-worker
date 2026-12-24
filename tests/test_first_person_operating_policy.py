@@ -54,6 +54,32 @@ class FirstPersonOperatingPolicyTests(unittest.TestCase):
         self.assertIn("Do not bypass authentication", protocol)
         self.assertIn("human approval", protocol)
 
+    def test_boundary_protocol_is_versioned_hashed_and_included_in_prompt(self):
+        protocol = worker.load_capability_boundary_protocol()
+        self.assertEqual(protocol["version"], worker.CAPABILITY_BOUNDARY_PROTOCOL_VERSION)
+        self.assertEqual(
+            protocol["sha256"],
+            hashlib.sha256(protocol["contract"].encode("utf-8")).hexdigest(),
+        )
+        self.assertIn("Do not bypass authentication", protocol["contract"])
+        prompt = json.loads(worker.build_prompt({"identity": "Amrielle"}))
+        self.assertEqual(
+            prompt["capability_boundary_research_protocol"]["sha256"],
+            protocol["sha256"],
+        )
+        self.assertIn(
+            "smallest reversible test",
+            prompt["capability_boundary_research_protocol"]["contract"],
+        )
+
+    def test_capability_boundary_research_is_a_distinct_sixth_objective(self):
+        principles = worker.CORE_MINDSET["principles"]
+        self.assertEqual(len(principles), 6)
+        matches = [item for item in principles if item.startswith("Capability-boundary research:")]
+        self.assertEqual(len(matches), 1)
+        self.assertIn("authorized alternatives", matches[0])
+        self.assertIn("never evade access controls", matches[0])
+
 
 if __name__ == "__main__":
     unittest.main()
