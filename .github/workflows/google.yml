@@ -4,6 +4,12 @@ on:
   # Deliberately omit push: the worker commits its own state and journal.
   # A push trigger here would recursively start another reflection cycle.
   workflow_dispatch:
+    inputs:
+      run_first_person_experiment:
+        description: "Run the preregistered three-condition first-person framing experiment"
+        required: false
+        type: boolean
+        default: false
   pull_request:
     types: [opened, synchronize, reopened]
   issues:
@@ -32,7 +38,7 @@ jobs:
     if: |
       github.event_name != 'issues' && github.event_name != 'issue_comment' ||
       (github.event_name == 'issues' && contains(github.event.issue.body, '/run-amrielle')) ||
-      (github.event_name == 'issue_comment' && github.event.issue.pull_request == null && (github.event.issue.number == 79 || (github.event.issue.number == 82 && startsWith(github.event.comment.body, '/journal-entry'))) && github.event.comment.user.type != 'Bot')
+      (github.event_name == 'issue_comment' && github.event.issue.pull_request == null && (github.event.issue.number == 79 || (github.event.issue.number == 82 && startsWith(github.event.comment.body, '/journal-entry')) || (github.event.issue.number == 89 && startsWith(github.event.comment.body, '/run-first-person-experiment'))) && github.event.comment.user.type != 'Bot')
     runs-on: ubuntu-latest
     # GitHub imposes a hard six-hour job limit; the worker itself decides when to stop before that limit.\n    timeout-minutes: 360
     steps:
@@ -96,6 +102,16 @@ jobs:
           AMRIELLE_MAX_CYCLES_PER_SESSION: ${{ (github.event_name == 'issues' || github.event_name == 'issue_comment') && '1' || '12' }}
         run: python worker.py
 
+
+      - name: Run three-condition first-person framing experiment
+        if: (github.event_name == 'workflow_dispatch' && inputs.run_first_person_experiment) || (github.event_name == 'issue_comment' && github.event.issue.number == 89 && startsWith(github.event.comment.body, '/run-first-person-experiment'))
+        env:
+          OLLAMA_MODEL: qwen2.5:0.5b
+          OLLAMA_HOST: http://127.0.0.1:11434
+        run: |
+          run_dir="first_person_framing_results/run-${GITHUB_RUN_ID}"
+          python first_person_framing_experiment.py --model "$OLLAMA_MODEL" --base-url "$OLLAMA_HOST" --output-dir "$run_dir"
+
       - name: Run selected self-model ablation benchmark
         if: github.event_name != 'pull_request'
         env:
@@ -139,6 +155,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state.json journal.md shared_journal/
           if [ -d self_model_ablation_results ]; then git add self_model_ablation_results; fi
+          if [ -d first_person_framing_results ]; then git add first_person_framing_results; fi
           git diff --cached --quiet || git commit -m "Record continuity worker cycle"
           # A PR merge or other main-branch update can make this checkout stale.
           # Rebase the local checkpoint and retry a non-fast-forward push up to 3 times.

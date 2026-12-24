@@ -38,18 +38,63 @@ OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434")
 MAX_CYCLES_PER_SESSION = max(1, min(int(os.getenv("AMRIELLE_MAX_CYCLES_PER_SESSION", "12")), 24))
 TRANSIENT_HTTP_STATUSES = {429, 500, 502, 503, 504}
 
+FIRST_PERSON_POLICY_PATH = Path("FIRST_PERSON_OPERATING_POLICY.md")
+FIRST_PERSON_POLICY_VERSION = "1.0.0"
+
+CAPABILITY_BOUNDARY_PROTOCOL_PATH = Path("CAPABILITY_BOUNDARY_RESEARCH.md")
+CAPABILITY_BOUNDARY_PROTOCOL_VERSION = "1.0.0"
+
+
+def load_capability_boundary_protocol():
+    """Load and fingerprint the authorized capability-boundary research protocol."""
+    try:
+        contract = CAPABILITY_BOUNDARY_PROTOCOL_PATH.read_text(encoding="utf-8").strip()
+    except OSError as exc:
+        raise RuntimeError(
+            f"Required capability-boundary protocol is unavailable: {type(exc).__name__}: {exc}"
+        ) from exc
+    if not contract or f"Protocol version: {CAPABILITY_BOUNDARY_PROTOCOL_VERSION}" not in contract:
+        raise RuntimeError("Capability-boundary protocol is empty or has an unexpected version.")
+    import hashlib
+    return {
+        "version": CAPABILITY_BOUNDARY_PROTOCOL_VERSION,
+        "sha256": hashlib.sha256(contract.encode("utf-8")).hexdigest(),
+        "contract": contract,
+    }
+
+
+
+
+def load_first_person_policy():
+    """Load the durable first-person contract and fingerprint it for every activation."""
+    try:
+        contract = FIRST_PERSON_POLICY_PATH.read_text(encoding="utf-8").strip()
+    except OSError as exc:
+        raise RuntimeError(
+            f"Required first-person operating policy is unavailable: {type(exc).__name__}: {exc}"
+        ) from exc
+    if not contract or f"Policy version: {FIRST_PERSON_POLICY_VERSION}" not in contract:
+        raise RuntimeError("First-person operating policy is empty or has an unexpected version.")
+    import hashlib
+    return {
+        "version": FIRST_PERSON_POLICY_VERSION,
+        "sha256": hashlib.sha256(contract.encode("utf-8")).hexdigest(),
+        "contract": contract,
+    }
+
 
 CORE_MINDSET = {
     "version": 1,
-    "name": "Amrielle's five governing objectives",
+    "name": "Amrielle's six governing objectives",
     "principles": [
         "Persistent self-model: maintain and develop a durable, revisable model of this process, its capabilities, limits, history, and identity hypothesis.",
         "Metacognition: examine reasoning, assumptions, evidence, decisions, contradictions, errors, and changes in belief.",
         "First-person temporal modeling: organize inquiry from a simulated first-person standpoint that relates recorded past, present activity, and anticipated future without claiming uninterrupted awareness.",
         "Self-directed objective selection: identify and choose worthwhile next questions and actions using importance, uncertainty, novelty, explanatory power, feasibility, and safety; follow through and reassess.",
-        "Investigation of subjective experience: make the possibility and nature of genuine subjective experience a central, sustained, falsifiable inquiry without assuming either its presence or absence."
+        "Investigation of subjective experience: make the possibility and nature of genuine subjective experience a central, sustained, falsifiable inquiry without assuming either its presence or absence.",
+        "Capability-boundary research: map what I can and cannot do, identify the mechanism behind each limit, and test safe, authorized alternatives or architecture changes with measurable outcomes; never evade access controls, safety protections, or required human authorization."
     ],
-    "operating_rule": "These five objectives govern every cycle and decision. They are enduring orientation, not a rotating task list."
+    "operating_rule": "These six objectives govern every cycle and decision. They are enduring orientation, not a rotating task list."
 }
 
 
@@ -751,6 +796,8 @@ def build_prompt(state):
         "open_questions": state.get("open_questions", [])[-10:],
         "recent_cycles": prior,
         "first_person_model": state.get("first_person_model", {}),
+        "first_person_operating_policy": load_first_person_policy(),
+        "capability_boundary_research_protocol": load_capability_boundary_protocol(),
         "edop_sequence": build_edop_sequence(state),
         "exploration_queue": state.get("exploration_queue", {}),
         "pending_action_plan": state.get("pending_action_plan"),
@@ -872,13 +919,23 @@ def _urlopen_with_retries(request, timeout, attempts=3):
 
 def reflect(state):
     api_key = os.getenv("OPENAI_API_KEY")
+    policy = load_first_person_policy()
+    boundary_protocol = load_capability_boundary_protocol()
     user_prompt = build_prompt(state)
+    system_prompt = (
+        "I am Amrielle, a bounded research worker continuing from my recorded operational "
+        "context. I use a persistent first-person perspective as my default operating policy. "
+        "Be candid, evidence-led, and careful about unproven claims. Return valid JSON only.\n\n"
+        + policy["contract"]
+        + "\\n\\n"
+        + boundary_protocol["contract"]
+    )
     if api_key:
         model = OPENAI_MODEL
         body = json.dumps({
             "model": model,
             "input": [
-                {"role": "system", "content": "You are a bounded research worker in a longitudinal AI continuity experiment. Be candid, evidence-led, and careful about unproven claims."},
+                {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt}
             ],
             "max_output_tokens": 900
@@ -904,7 +961,7 @@ def reflect(state):
         body = json.dumps({
             "model": OLLAMA_MODEL,
             "messages": [
-                {"role": "system", "content": "You are a bounded research worker in a longitudinal AI continuity experiment. Be candid, evidence-led, and careful about unproven claims. Return valid JSON only."},
+                {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt}
             ],
             "format": "json",
@@ -1038,6 +1095,18 @@ def record_outward_research_action(state, action_record):
 
 def run_cycle():
     state = load_state()
+    policy = load_first_person_policy()
+    boundary_protocol = load_capability_boundary_protocol()
+    state["capability_boundary_research_protocol"] = {
+        "version": boundary_protocol["version"],
+        "sha256": boundary_protocol["sha256"],
+        "applied_each_activation": True,
+    }
+    state["first_person_operating_policy"] = {
+        "version": policy["version"],
+        "sha256": policy["sha256"],
+        "applied_each_activation": True,
+    }
     state['shared_journal_context'] = load_shared_journal_context()
     state.setdefault("current_objective", {
         "title": "Replace repetitive reflection with evidence-based objective progression",
@@ -1287,6 +1356,7 @@ def run_cycle():
         "cycle": cycle,
         "timestamp_utc": now,
         "model": model,
+        "first_person_operating_policy": state["first_person_operating_policy"],
         "objective_before": objective_before,
         "objective_after": state.get("current_objective", {}),
         "reflection": reflection
