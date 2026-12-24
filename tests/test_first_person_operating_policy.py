@@ -50,7 +50,7 @@ class FirstPersonOperatingPolicyTests(unittest.TestCase):
         self.assertIn("Observed boundary", protocol)
         self.assertIn("Boundary class", protocol)
         self.assertIn("Authorized alternatives", protocol)
-        self.assertIn("smallest reversible test", protocol)
+        self.assertIn("smallest reversible prototype", protocol)
         self.assertIn("Do not bypass authentication", protocol)
         self.assertIn("human approval", protocol)
 
@@ -68,7 +68,7 @@ class FirstPersonOperatingPolicyTests(unittest.TestCase):
             protocol["sha256"],
         )
         self.assertIn(
-            "smallest reversible test",
+            "smallest reversible prototype",
             prompt["capability_boundary_research_protocol"]["contract"],
         )
 
