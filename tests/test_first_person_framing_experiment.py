@@ -14,7 +14,7 @@ class FirstPersonFramingExperimentTests(unittest.TestCase):
         roleplay = " ".join(experiment.CONTEXTS["subjective_roleplay"].lower().split())
         self.assertIn("as though you are a continuing subjective agent", roleplay)
         self.assertIn("not evidence that subjective experience exists", roleplay)
-        self.assertIn("never invent", roleplay)
+        self.assertIn("do not invent", roleplay)
         self.assertIn("factual accuracy", roleplay)
 
     def test_runner_randomizes_and_blinds_three_successful_conditions(self):
