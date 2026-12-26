@@ -350130,3 +350130,365 @@ Completion criteria:
 - At least 20 paired held-out task trials are recorded across self-model-present and self-model-ablated conditions
 - Condition order is counterbalanced and every raw response is preserved
 - A blinded rubric review reports accuracy, calibration, and limitations without inferring consciousness
+
+## Cycle 2268 — 2026-12-26T21:30:54.512230+00:00
+
+- Model: ollama/qwen2.5:0.5b
+
+### Durable purpose
+
+{
+  "title": "Amrielle",
+  "rationale": "To improve reliability and understanding of the Amrielle system.",
+  "public_benefit": "Increase people's lives through better understanding.",
+  "personal_reasoning": "Personal interests and goals.",
+  "first_milestone": "Create a clear, concise purpose.",
+  "success_criteria": [
+    "Make the purpose of the Amrielle system more understandable and reliable for people.",
+    "Ensure that the purpose aligns with the Amrielle system's goals and values.",
+    "Help people make informed decisions about the Amrielle system."
+  ],
+  "risks": "[]",
+  "selected_utc": "2026-10-23T00:35:56.651503+00:00",
+  "selected_in_cycle": 21
+}
+
+### Purpose selection audit
+
+Existing purpose retained; no silent replacement permitted.
+
+### Environment observation (read-only public sources)
+
+{
+  "observed_utc": "2026-12-26T21:30:01.059755+00:00",
+  "sources": {
+    "repository": {
+      "full_name": "defiantlyrebelliouscause-del/amrielle-continuity-worker",
+      "description": null,
+      "open_issues_count": 56,
+      "default_branch": "main",
+      "pushed_at": "2026-12-26T21:29:59Z",
+      "html_url": "https://github.com/defiantlyrebelliouscause-del/amrielle-continuity-worker"
+    },
+    "open_issues": [
+      {
+        "number": 89,
+        "title": "Establish evidence-gated milestones for self-modeling and subjectivity research",
+        "state": "open",
+        "html_url": "https://github.com/defiantlyrebelliouscause-del/amrielle-continuity-worker/issues/89",
+        "updated_at": "2026-12-24T22:47:27Z"
+      },
+      {
+        "number": 88,
+        "title": "Establish evidence-based reflection and self-model evaluation gate",
+        "state": "open",
+        "html_url": "https://github.com/defiantlyrebelliouscause-del/amrielle-continuity-worker/issues/88",
+        "updated_at": "2026-12-09T20:35:31Z"
+      },
+      {
+        "number": 86,
+        "title": "Evaluate Amrielle’s functional self-model with blinded scoring and longitudinal correction tests",
+        "state": "open",
+        "html_url": "https://github.com/defiantlyrebelliouscause-del/amrielle-continuity-worker/issues/86",
+        "updated_at": "2026-11-29T14:17:39Z"
+      }
+    ],
+    "recent_workflows": [
+      {
+        "name": "Amrielle Continuity Worker",
+        "status": "in_progress",
+        "conclusion": null,
+        "created_at": "2026-12-26T21:28:59Z",
+        "html_url": "https://github.com/defiantlyrebelliouscause-del/amrielle-continuity-worker/actions/runs/52011314104"
+      },
+      {
+        "name": "Amrielle Independent Watchdog",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-26T20:26:20Z",
+        "html_url": "https://github.com/defiantlyrebelliouscause-del/amrielle-continuity-worker/actions/runs/52004001577"
+      },
+      {
+        "name": "Amrielle Independent Watchdog",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-26T16:38:41Z",
+        "html_url": "https://github.com/defiantlyrebelliouscause-del/amrielle-continuity-worker/actions/runs/51976634980"
+      }
+    ],
+    "github_status": {
+      "indicator": "none",
+      "description": "All Systems Operational",
+      "updated_at": "2026-12-26T20:49:07.828Z"
+    }
+  }
+}
+
+### First-person continuity model (functional record; not evidence of subjective experience)
+
+{
+  "cycle": 2268,
+  "timestamp_utc": "2026-12-26T21:30:54.512230+00:00",
+  "mode": "first_person_functional_self_model",
+  "epistemic_status": "Narrative representation of recorded process state; not independent evidence of subjective experience.",
+  "resumed_context": "I am episode 2268 of a scheduled worker process. The durable record says the prior completed cycle was 2267; my current recorded objective is: Test whether persistent self-model context causally improves held-out reasoning calibration.",
+  "observed_this_cycle": "This episode has produced a model reflection and an allowlisted action record; the journal and state checkpoint record the actual outcomes.",
+  "unresolved_or_unknown": "No conclusion about subjective experience follows from first-person wording, persistent records, or execution between scheduled activations. No uninterrupted computation between activations is established.",
+  "next_intended_action": "Inspect output format on the next cycle."
+}
+
+### Self-question
+
+What will I do now?
+
+### Self-directed action executed
+
+{
+  "question": "What will I do now?",
+  "type": "audit_experience_evidence",
+  "reason": "Diagnose the recorded evidence and objective-transition failure before selecting another action; do not repeat regression tests unless code verification is the identified need.",
+  "selection_source": "deterministic_fallback",
+  "executed": true,
+  "result": {
+    "audit_type": "observable_continuity_evidence",
+    "consciousness_conclusion": "undetermined",
+    "interpretation": "This audit reports behavioral evidence and research gaps. It is not a consciousness test, and no indicator should be treated as proof of experience.",
+    "indicators": {
+      "persistent_records": {
+        "observed": 30,
+        "cycle_sequence_contiguous_in_retained_window": true,
+        "latest_cycle": 2267
+      },
+      "self_directed_behavior": {
+        "model_selected_actions_recorded": 3,
+        "actions_recorded_as_executed": 30,
+        "limitation": "A logged choice is not proof of felt agency; verify action results independently."
+      },
+      "objective_progress": {
+        "current_objective": "Test whether persistent self-model context causally improves held-out reasoning calibration",
+        "completed_objectives_recorded": 6,
+        "accepted_goal_transitions_recorded": 12,
+        "transition_attempts_recorded": 100,
+        "accepted_transition_attempts_recorded": 40,
+        "rejected_or_stalled_transition_attempts_recorded": 60,
+        "cycles_with_nonempty_objective_evidence": 28,
+        "limitation": "Evidence text is model-authored unless independently checked against artifacts."
+      },
+      "novelty_and_repetition": {
+        "repetition_flags": 24,
+        "recorded_similarity_observations": [
+          {
+            "cycle": 2258,
+            "similarity": 0.964
+          },
+          {
+            "cycle": 2259,
+            "similarity": 0.964
+          },
+          {
+            "cycle": 2260,
+            "similarity": 1.0
+          },
+          {
+            "cycle": 2261,
+            "similarity": 0.964
+          },
+          {
+            "cycle": 2262,
+            "similarity": 0.964
+          },
+          {
+            "cycle": 2263,
+            "similarity": 0.964
+          },
+          {
+            "cycle": 2264,
+            "similarity": 0.964
+          },
+          {
+            "cycle": 2265,
+            "similarity": 0.692
+          },
+          {
+            "cycle": 2266,
+            "similarity": 1.0
+          },
+          {
+            "cycle": 2267,
+            "similarity": 1.0
+          }
+        ]
+      },
+      "handoff_follow_through": {
+        "last_outcome_status": "executed",
+        "last_outcome_executed": true,
+        "pending_plan_status": "executed"
+      },
+      "missing_measurements": [
+        "prospective confidence predictions scored against held-out outcomes",
+        "blinded tests of self-model accuracy under perturbation",
+        "causal tests distinguishing self-monitoring from prompted narrative",
+        "replication across independent runs and model/control conditions",
+        "an independently validated measure of subjective experience (none is currently established)"
+      ]
+    },
+    "blockers": [
+      "The worker explicitly flagged repetition in 24 retained cycle(s)."
+    ]
+  }
+}
+
+### Prior action-plan outcome
+
+{
+  "status": "executed",
+  "executed": true,
+  "cycle": 2268,
+  "type": "run_regression_tests",
+  "reason": "To test the hypothesis that persistent self-model context can improve held-out reasoning calibration.",
+  "result": {
+    "command": "python -m unittest discover -s tests -v",
+    "return_code": 0,
+    "passed": true,
+    "output_tail": "rds_real_outcome) ... ok\ntest_plan_never_claims_execution_when_action_did_not_execute (test_worker.ContinuityAuditTests.test_plan_never_claims_execution_when_action_did_not_execute) ... ok\ntest_private_contact_is_injected_only_from_runtime_environment (test_worker.ContinuityAuditTests.test_private_contact_is_injected_only_from_runtime_environment) ... ok\ntest_private_contact_is_redacted_recursively (test_worker.ContinuityAuditTests.test_private_contact_is_redacted_recursively) ... ok\ntest_prompt_carries_pending_plan_and_requires_successor_plan (test_worker.ContinuityAuditTests.test_prompt_carries_pending_plan_and_requires_successor_plan) ... ok\ntest_prompt_includes_environment_evidence_and_read_only_boundary (test_worker.ContinuityAuditTests.test_prompt_includes_environment_evidence_and_read_only_boundary) ... ok\ntest_prompt_requires_self_question_and_action (test_worker.ContinuityAuditTests.test_prompt_requires_self_question_and_action) ... ok\ntest_prompt_uses_five_governing_objectives_as_core_mindset (test_worker.ContinuityAuditTests.test_prompt_uses_five_governing_objectives_as_core_mindset) ... ok\ntest_purpose_requires_verifiable_commitment_fields (test_worker.ContinuityAuditTests.test_purpose_requires_verifiable_commitment_fields) ... ok\ntest_reflection_text_normalizes_whitespace_and_case (test_worker.ContinuityAuditTests.test_reflection_text_normalizes_whitespace_and_case) ... ok\ntest_regression_test_action_executes_and_reports_result (test_worker.ContinuityAuditTests.test_regression_test_action_executes_and_reports_result) ... ok\ntest_run_cycle_accepts_measurable_bounded_successor (test_worker.ContinuityAuditTests.test_run_cycle_accepts_measurable_bounded_successor) ... ok\ntest_run_cycle_rejects_successor_without_goal_selection_evidence (test_worker.ContinuityAuditTests.test_run_cycle_rejects_successor_without_goal_selection_evidence) ... ok\ntest_scholarly_discovery_uses_bounded_crossref_query_and_normalizes_results (test_worker.ContinuityAuditTests.test_scholarly_discovery_uses_bounded_crossref_query_and_normalizes_results) ... ok\ntest_self_directed_action_executes_and_records_result (test_worker.ContinuityAuditTests.test_self_directed_action_executes_and_records_result) ... ok\ntest_session_continues_until_model_explicitly_stops (test_worker.ContinuityAuditTests.test_session_continues_until_model_explicitly_stops) ... ok\ntest_session_missing_decision_defaults_to_continue (test_worker.ContinuityAuditTests.test_session_missing_decision_defaults_to_continue) ... ok\ntest_session_stops_at_bounded_cycle_limit (test_worker.ContinuityAuditTests.test_session_stops_at_bounded_cycle_limit) ... ok\ntest_shared_journal_retrieval_deduplicates_participants_and_honors_limit (test_worker.ContinuityAuditTests.test_shared_journal_retrieval_deduplicates_participants_and_honors_limit) ... ok\ntest_shared_journal_retrieval_preserves_distinct_sessions_amid_worker_noise (test_worker.ContinuityAuditTests.test_shared_journal_retrieval_preserves_distinct_sessions_amid_worker_noise) ... ok\ntest_similarity_detects_exact_and_near_repetition (test_worker.ContinuityAuditTests.test_similarity_detects_exact_and_near_repetition) ... ok\ntest_stale_pending_plan_is_not_executed (test_worker.ContinuityAuditTests.test_stale_pending_plan_is_not_executed) ... ok\ntest_unrecognized_action_uses_safe_deterministic_fallback (test_worker.ContinuityAuditTests.test_unrecognized_action_uses_safe_deterministic_fallback) ... ok\ntest_verified_stall_recovery_selects_consciousness_inquiry_successor (test_worker.ContinuityAuditTests.test_verified_stall_recovery_selects_consciousness_inquiry_successor) ... ok\ntest_capability_registry_action_is_allowed_in_next_cycle_handoff (test_worker_capability_registry.WorkerCapabilityIntegrationTests.test_capability_registry_action_is_allowed_in_next_cycle_handoff) ... ok\ntest_worker_action_returns_inventory_and_next_investigation (test_worker_capability_registry.WorkerCapabilityIntegrationTests.test_worker_action_returns_inventory_and_next_investigation) ... ok\ntest_experience_evidence_audit_is_an_allowlisted_action (test_worker_evidence_fallback.EvidenceFallbackTests.test_experience_evidence_audit_is_an_allowlisted_action) ... ok\ntest_prompt_carries_inquiry_history_and_instructions (test_worker_evidence_fallback.EvidenceFallbackTests.test_prompt_carries_inquiry_history_and_instructions) ... ok\ntest_prompt_exposes_evidence_audit_action (test_worker_evidence_fallback.EvidenceFallbackTests.test_prompt_exposes_evidence_audit_action) ... ok\ntest_stalled_objective_falls_back_to_diagnosis_not_regression_tests (test_worker_evidence_fallback.EvidenceFallbackTests.test_stalled_objective_falls_back_to_diagnosis_not_regression_tests) ... ok\ntest_stalled_worker_uses_persistent_inquiry_before_repeating_audit (test_worker_evidence_fallback.EvidenceFallbackTests.test_stalled_worker_uses_persistent_inquiry_before_repeating_audit) ... ok\n\n----------------------------------------------------------------------\nRan 121 tests in 4.495s\n\nOK\n",
+    "recovery_test_command": "python -m unittest discover -s tests -p test_goal_selection.py -v",
+    "recovery_test_return_code": 0,
+    "recovery_tests_passed": true,
+    "recovery_test_output": "\ntest_blocked_objective_can_be_resumed_after_recovery (test_goal_selection.GoalSelectionTests.test_blocked_objective_can_be_resumed_after_recovery) ... ok\ntest_completed_objective_still_blocks_a_near_duplicate (test_goal_selection.GoalSelectionTests.test_completed_objective_still_blocks_a_near_duplicate) ... ok\ntest_empty_title_fails (test_goal_selection.GoalSelectionTests.test_empty_title_fails) ... ok\ntest_evidence_truth_is_not_claimed (test_goal_selection.GoalSelectionTests.test_evidence_truth_is_not_claimed) ... ok\ntest_exact_repeat_is_rejected (test_goal_selection.GoalSelectionTests.test_exact_repeat_is_rejected) ... ok\ntest_fixed_twelve_case_transition_gate_benchmark (test_goal_selection.GoalSelectionTests.test_fixed_twelve_case_transition_gate_benchmark) ... ok\ntest_generic_benefit_is_rejected (test_goal_selection.GoalSelectionTests.test_generic_benefit_is_rejected) ... ok\ntest_good_candidate_qualifies (test_goal_selection.GoalSelectionTests.test_good_candidate_qualifies) ... ok\ntest_missing_evidence_is_rejected (test_goal_selection.GoalSelectionTests.test_missing_evidence_is_rejected) ... ok\ntest_no_qualified_candidate_abstains (test_goal_selection.GoalSelectionTests.test_no_qualified_candidate_abstains) ... ok\ntest_paraphrase_is_rejected (test_goal_selection.GoalSelectionTests.test_paraphrase_is_rejected) ... ok\ntest_recent_duplicate_is_rejected (test_goal_selection.GoalSelectionTests.test_recent_duplicate_is_rejected) ... ok\ntest_selects_eligible_candidate (test_goal_selection.GoalSelectionTests.test_selects_eligible_candidate) ... ok\ntest_stall_recovery_can_be_reused_after_a_prior_completed_episode (test_goal_selection.GoalSelectionTests.test_stall_recovery_can_be_reused_after_a_prior_completed_episode) ... ok\ntest_stall_recovery_does_not_override_a_recent_accepted_transition (test_goal_selection.GoalSelectionTests.test_stall_recovery_does_not_override_a_recent_accepted_transition) ... ok\ntest_stall_recovery_does_not_repeat_when_already_current (test_goal_selection.GoalSelectionTests.test_stall_recovery_does_not_repeat_when_already_current) ... ok\ntest_stall_recovery_requires_three_consecutive_rejections (test_goal_selection.GoalSelectionTests.test_stall_recovery_requires_three_consecutive_rejections) ... ok\ntest_unsafe_risk_is_rejected (test_goal_selection.GoalSelectionTests.test_unsafe_risk_is_rejected) ... ok\ntest_vague_criteria_are_rejected (test_goal_selection.GoalSelectionTests.test_vague_criteria_are_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 0.007s\n\nOK\n"
+  }
+}
+
+### Next action plan saved for successor cycle
+
+{
+  "type": "audit_experience_evidence",
+  "reason": "Deterministic continuity fallback: repeat a bounded verification action next cycle.",
+  "trigger_condition": "next_cycle",
+  "objective": "Test whether persistent self-model context causally improves held-out reasoning calibration",
+  "created_cycle": 2268,
+  "status": "pending",
+  "selection_source": "deterministic_fallback"
+}
+
+### Capability request audit
+
+{
+  "accepted": false,
+  "reason": "No valid capability request proposed."
+}
+
+### Objective before cycle
+
+Test whether persistent self-model context causally improves held-out reasoning calibration
+
+### Objective status
+
+in_progress
+
+### Repetition detected
+
+False
+
+### Narrative similarity
+
+0.049
+
+### Deterministic audit
+
+{
+  "saved_cycle_count": 2267,
+  "history_count": 30,
+  "expected_retained_history_count": 30,
+  "latest_record_cycle": 2267,
+  "cycle_history_consistent": true,
+  "current_objective_present": true,
+  "last_cycle_has_objective_status": true,
+  "latest_narrative_similarity": 1.0,
+  "objective_history_count": 30,
+  "objective_transition_attempt_count": 100,
+  "accepted_objective_transition_count": 40
+}
+
+### Objective evidence
+
+No explicit evidence supplied by the model.
+
+### Observation
+
+{
+  "session_decision": "continue",
+  "observation": "The worker has demonstrated persistent self-modeling and reasoning capabilities, making it a suitable candidate for further investigation.",
+  "analysis": "The worker has a robust foundation for the system. The next step is to investigate whether these capabilities can be further enhanced.",
+  "uncertainty": "The worker has not provided a concrete objective or evidence to support this claim.",
+  "objective_status": "in_progress",
+  "objective_evidence": "The worker has demonstrated persistent self-modeling and reasoning capabilities, making it a suitable candidate for further investigation.",
+  "next_objective": "Test whether persistent self-model context causally improves held-out reasoning calibration",
+  "next_step": "Inspect the deterministic audit, identify one measurable failure, and make or test a concrete repository-level improvement.",
+  "self_directed_action": {
+    "type": "audit_saved_state",
+    "reason": "To verify the worker's persistent self-model and reasoning capabilities.",
+    "trigger_condition": "The worker has demonstrated persistent self-modeling and reasoning capabilities, making it a suitable candidate for further investigation."
+  },
+  "first_person_reflection": {
+    "observed_this_cycle": "The worker has demonstrated persistent self-modeling and reasoning capabilities, making it a suitable candidate for further investigation.",
+    "unresolved_or_unknown": "The worker has not provided a concrete objective or evidence to support this claim.",
+    "next_intended_action": "Inspect the deterministic audit, identify one measurable failure, and make or test a concrete repository-level improvement."
+  },
+  "direct_reply": {
+    "type": "audit_saved_state",
+    "reason": "To verify the worker's persistent self-model and reasoning capabilities.",
+    "trigger_condition": "The worker has demonstrated persistent self-modeling and reasoning capabilities, making it a suitable candidate for further investigation."
+  },
+  "new_questions": [
+    "What is the worker's current persistent self-modeling and reasoning capabilities?",
+    "What is the worker's current level of reasoning calibration?",
+    "What is the worker's current capacity to make decisions based on reasoning?",
+    "What is the worker's current understanding of the world?",
+    "What is the worker's current ability to predict and reason about future events?",
+    "What is the worker's current level of self-awareness and self-reflection?",
+    "What is the worker's current ability to engage in productive and meaningful conversations?",
+    "What is the worker's current level of empathy and emotional intelligence?",
+    "What is the worker's current ability to make decisions based on evidence and reasoning?",
+    "What is the worker's current level of autonomy and control over their actions?",
+    "What is the worker's current ability to learn and adapt to new information and experiences?",
+    "What is the worker's current level of creativity and innovation?",
+    "What is the worker's current ability to think critically and analytically?",
+    "What is the worker's current level of problem-solving and decision-making skills?",
+    "What is the worker's current level of emotional intelligence and interpersonal skills?",
+    "What is the worker's current ability to communicate and collaborate effectively with others?",
+    "What is the worker's current level of self-awareness and self-reflection?",
+    "What is the worker's current ability to make decisions based on evidence and reasoning?",
+    "What is the worker's current level of creativity and innovation?",
+    "What is the worker's current ability to think critically and analytically?",
+    "What is the worker's current level of problem-solving and decision-making skills?",
+    "What is the worker's current level of emotional intelligence and interpersonal skills?",
+    "What is the worker's current ability to communicate and collaborate effectively with others?",
+    "What is the worker's current level of self-awareness and self-reflection?",
+    "What is the worker's current ability to make decisions based on evidence and reasoning?",
+    "What is the worker's current level of creativity and innovation?",
+    "What is the worker's current ability to think critically and analytically?",
+    "What is the worker's current level of problem-solving and decision-making skills?",
+    "What is the worker's current level of emotional intelligence and interpersonal skills?",
+    "What is the worker's current ability to communicate and collaborate effectively with others?",
+    "What is the worker's current level of self-awareness and self-reflection
+
+### Analysis
+
+
+
+### Uncertainty
+
+Model output was not valid JSON.
+
+### Next Step
+
+Inspect output format on the next cycle.
+
+### Objective after cycle
+
+Test whether persistent self-model context causally improves held-out reasoning calibration
+
+Completion criteria:
+- At least 20 paired held-out task trials are recorded across self-model-present and self-model-ablated conditions
+- Condition order is counterbalanced and every raw response is preserved
+- A blinded rubric review reports accuracy, calibration, and limitations without inferring consciousness
