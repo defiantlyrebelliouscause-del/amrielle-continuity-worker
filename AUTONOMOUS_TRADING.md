@@ -1,46 +1,76 @@
-# Amrielle autonomous trading foundation
+# Amrielle autonomous trading and Robinhood integration
 
-## Current status
+## Current implementation status
 
-The repository now has an exchange-neutral **paper-trading** engine. It accepts
-strategy proposals, validates them, applies deterministic risk controls,
-simulates fills, persists simulated balances and positions, and appends an
-audit trail.
+The existing paper engine is a simulated execution layer. This branch adds a
+Robinhood Trading MCP **read-only client** for equities and cryptocurrency.
+It uses Robinhood's official Streamable HTTP MCP endpoint:
+https://agent.robinhood.com/mcp/trading
 
-It does **not** connect to Robinhood, Coinbase, or another exchange, and it
-does not place real orders. Setting AMRIELLE_LIVE_TRADING_ENABLED=true raises
-an error because no live adapter exists. Never place broker credentials in
-source files, state files, the journal, or workflow logs.
+The adapter discovers the tools Robinhood actually exposes at runtime. It
+allows only a fixed set of read operations (portfolio, positions, quotes,
+historicals, supported crypto pairs and order history). It explicitly blocks
+order placement and cancellation. It does not create or store credentials,
+perform OAuth login, or send trades.
 
-## Paper-mode defaults
+## Robinhood account and authorization
 
-- Simulated starting capital: $100
-- Maximum position value: 10% of simulated capital
-- Daily realized-loss stop: 2% of simulated capital
-- Maximum orders per UTC day: 5
-- No short selling
-- State file: trading_state.json
-- Append-only audit log: trading_audit.jsonl
+Robinhood's external-agent product requires the account owner to connect an
+external agent through Robinhood's OAuth flow and open a dedicated MCP account.
+The dedicated account is the only account in which an external agent may place
+orders, while the integration can have read access to other Robinhood financial
+accounts. Review the scope carefully before authorizing.
 
-Run tests with: python -m unittest discover -s tests -p 'test_trading_engine.py' -v
+Official onboarding:
+https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/
 
-The values above are simulation settings only, not a real-money allocation or
-permission to trade.
+Official trading capabilities and safety controls:
+https://robinhood.com/us/en/support/articles/trading-with-your-agent/
 
-## Required before live trading
+Robinhood says the MCP supports account/portfolio, market-data, equities, and
+crypto tools. Crypto trading requires a corresponding crypto account and
+acceptance of the updated crypto agreement/disclosures, and availability is
+jurisdiction-dependent.
 
-1. Select and verify the brokerage/exchange and exact API product.
-2. Implement its adapter behind a narrow broker interface, using official APIs,
-   least-privilege scopes, and a separate secret store.
-3. Confirm API terms permit the intended automated activity. A ChatGPT connector
-   does not automatically grant the independent GitHub worker account access.
-4. Add idempotency keys, order reconciliation, stale-price rejection,
-   partial-fill handling, rate-limit handling, and slippage checks.
-5. Add independent total-exposure, per-asset, daily-drawdown, order-frequency,
-   and emergency-stop controls.
-6. Run sustained paper-trading tests and preserve all decisions and outcomes.
-7. Have the account owner configure and explicitly authorize a fixed capital
-   allocation and risk limits before enabling any live adapter.
+## Runtime authentication
 
-Autonomous decisions within an owner-authorized mandate are the target.
-Unrestricted custody, withdrawals, leverage, or unlimited loss are not.
+The client expects a short-lived OAuth access token supplied by a secure
+runtime secret named ROBINHOOD_MCP_ACCESS_TOKEN. Optionally set
+ROBINHOOD_MCP_ENDPOINT; it must remain on Robinhood's official HTTPS host.
+
+Do not paste tokens into chat, commit them, place them in state.json, journal
+files, workflow logs, or source code. Do not use unofficial Robinhood APIs or
+mobile-app credentials. The current adapter does not implement OAuth refresh
+or a durable secret broker. Therefore it is not yet suitable for unattended
+six-hour scheduled sessions until a supported secure OAuth refresh mechanism
+is configured and tested.
+
+Safe local diagnostic (prints tool names only):
+python robinhood_mcp.py
+
+This requires an already authorized OAuth access token in the process
+environment. It does not display balances, positions, account numbers, or
+credentials.
+
+## Autonomous operation roadmap
+
+1. Complete Robinhood's official external-agent OAuth onboarding and create
+   the dedicated MCP account. Review which accounts the read scope includes.
+2. Configure a secure, short-lived runtime token source; implement refresh
+   and revocation handling before unattended worker use.
+3. Run read-only sync and verify equity/crypto data schemas and account scope.
+4. Complete sustained paper trading using fresh quotes and realistic fees,
+   spreads, slippage, and partial-fill assumptions.
+5. Implement a separately reviewed order adapter using only Robinhood's
+   official MCP tools, server-side account restrictions, and idempotency IDs.
+6. Enforce owner-authorized capital, per-position and total-exposure caps,
+   daily mark-to-market drawdown, order frequency, stale-quote checks,
+   max slippage, duplicate-order prevention, and an emergency stop.
+7. Enable live execution only after explicit account-owner authorization,
+   completed tests, and a verified kill switch.
+
+Never enable live trading by setting a flag alone. Robinhood's agentic account
+holds real assets; an authorized external agent may trade without per-trade
+approval if the account owner disables trade approvals. The owner remains
+responsible for monitoring and losses. Withdrawals, transfers, funding, and
+leverage changes remain outside this worker's authority.
