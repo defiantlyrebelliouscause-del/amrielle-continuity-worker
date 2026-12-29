@@ -1,8 +1,7 @@
 """Bounded capability inventory and integration-gap selection.
 
-This module records what the worker can verify, what it could investigate next,
-and what still needs explicit authorization. It never executes integration code
-or grants permissions.
+This module records verified capabilities, implementation status, and required
+authorization. It never executes integration code or grants permissions.
 """
 from datetime import datetime, timezone
 
@@ -44,6 +43,24 @@ CAPABILITY_CATALOG = [
         "next_step": "Run the complete unittest suite and record the exit code.",
     },
     {
+        "id": "robinhood_mcp_readonly",
+        "name": "Robinhood equities and crypto read-only MCP adapter",
+        "category": "financial_integration",
+        "status": "implemented_unconnected",
+        "permissions_required": ["robinhood_external_agent_oauth", "secure_runtime_token_source"],
+        "risk": "high",
+        "next_step": "Complete owner-authorized Robinhood OAuth onboarding and verify read-only schemas; do not enable order tools.",
+    },
+    {
+        "id": "robinhood_live_trading",
+        "name": "Robinhood autonomous order execution",
+        "category": "financial_execution",
+        "status": "blocked_pending_review",
+        "permissions_required": ["dedicated_agentic_account", "explicit_capital_mandate", "reviewed_live_risk_controls"],
+        "risk": "critical",
+        "next_step": "Remain disabled until OAuth refresh, risk gates, idempotency, paper evaluation, and owner authorization are verified.",
+    },
+    {
         "id": "github_issue_write",
         "name": "GitHub issue creation through an authorized API",
         "category": "integration",
@@ -63,7 +80,6 @@ CAPABILITY_CATALOG = [
     },
 ]
 
-
 def capability_registry(state=None):
     """Return a sanitized inventory, merging durable evidence without secrets."""
     state = state if isinstance(state, dict) else {}
@@ -74,7 +90,6 @@ def capability_registry(state=None):
         record = dict(item)
         evidence = saved.get(item["id"], {})
         if isinstance(evidence, dict):
-            # Only allow short, non-secret audit metadata from durable state.
             for key in ("last_verified_utc", "verification_result", "notes"):
                 value = evidence.get(key)
                 if isinstance(value, str):
@@ -85,9 +100,10 @@ def capability_registry(state=None):
         "capability_count": len(records),
         "available_count": sum(item["status"] == "available" for item in records),
         "planned_count": sum(item["status"] == "planned" for item in records),
+        "implemented_unconnected_count": sum(item["status"] == "implemented_unconnected" for item in records),
+        "blocked_count": sum(item["status"] == "blocked_pending_review" for item in records),
         "capabilities": records,
     }
-
 
 def select_next_integration(registry):
     """Choose the first bounded, testable integration task; do not grant access."""
@@ -98,13 +114,10 @@ def select_next_integration(registry):
         if isinstance(item, dict)
         and item.get("status") == "planned"
         and item.get("risk") in ("low", "medium")
-        and item.get("id")
-        and item.get("next_step")
-        and item.get("permissions_required")
+        and item.get("id") and item.get("next_step") and item.get("permissions_required")
     ]
     if not candidates:
         return None
-    # Read-only adapter investigation is preferred before any write-capable integration.
     candidates.sort(key=lambda item: (
         0 if "read-only" in str(item.get("next_step", "")).lower() else 1,
         0 if item.get("risk") == "low" else 1,
