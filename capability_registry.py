@@ -61,6 +61,15 @@ CAPABILITY_CATALOG = [
         "next_step": "Remain disabled until OAuth refresh, risk gates, idempotency, paper evaluation, and owner authorization are verified.",
     },
     {
+        "id": "github_issue_write",
+        "name": "GitHub issue creation through an authorized API",
+        "category": "integration",
+        "status": "planned",
+        "permissions_required": ["explicit_issue_write_permission"],
+        "risk": "medium",
+        "next_step": "Inspect token scopes and implement a dry-run-first adapter; never create issues without an explicit approved trigger.",
+    },
+    {
         "id": "external_service_adapters",
         "name": "Reusable adapters for additional services",
         "category": "integration",
