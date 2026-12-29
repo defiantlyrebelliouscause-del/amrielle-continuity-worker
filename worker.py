@@ -23,6 +23,7 @@ from goal_selection import score_candidate, build_stall_recovery_candidate, rece
 from experience_evidence_audit import audit_state as audit_experience_evidence
 from origin_purpose_inquiry import run_inquiry as run_origin_purpose_inquiry
 from capability_registry import capability_registry, select_next_integration
+from integration_manager import integration_registry, select_integration
 from pathlib import Path
 from first_person_model import update_first_person_model
 from edop import build_edop_sequence, activate_edop
@@ -500,10 +501,16 @@ def execute_self_directed_action(state, proposal):
         }
     elif action_type == "inspect_capability_registry":
         inventory = capability_registry(state)
+        integrations = integration_registry(state)
         result = {
             "inventory": inventory,
             "recommended_next_integration": select_next_integration(inventory),
-            "boundary": "Discovery and planning only; this action does not install software, execute remote code, or grant permissions.",
+            "integration_catalog": integrations,
+            "recommended_app_agnostic_adapter": select_integration(
+                integrations,
+                state.get("current_objective", {}).get("title", ""),
+            ),
+            "boundary": "Discovery and planning only; this action does not install software, execute remote code, connect accounts, or grant permissions.",
         }
     elif action_type == "investigate_origin_purpose":
         result = run_origin_purpose_inquiry(state)
