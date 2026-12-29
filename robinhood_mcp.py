@@ -42,6 +42,12 @@ ALLOWED_READ_TOOLS = frozenset({
 })
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Do not forward an OAuth bearer token through an HTTP redirect."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 class RobinhoodMCPError(RuntimeError):
     """Sanitized connection, protocol, or tool error."""
 
@@ -64,7 +70,7 @@ class RobinhoodMCPClient:
                 "authorization and provide a short-lived token through a secure runtime secret."
             )
         self.timeout = max(3, min(int(timeout), 60))
-        self.opener = opener or urllib.request.build_opener()
+        self.opener = opener or urllib.request.build_opener(_NoRedirect())
         self.session_id = None
         self._request_id = 0
         self._initialized = False
@@ -186,7 +192,6 @@ class RobinhoodMCPClient:
         tools = {tool.get("name"): tool for tool in self.list_tools()}
         if name not in tools:
             raise RobinhoodMCPError(f"Expected read-only tool is not available: {name}")
-        schema = tools[name].get("inputSchema", {})
         if not isinstance(arguments or {}, dict):
             raise ValueError("Tool arguments must be an object")
         # The MCP server remains authoritative for its live schema and validation.
